@@ -197,10 +197,14 @@ def region_description(metadata: Path) -> str:
 
 
 def contains_settings(active: object, candidate: object) -> bool:
-    """Compare submitted fields while allowing unrelated fields in Gluetun's response."""
+    """Check that Gluetun reports the submitted settings.
+
+    Ignore extra response fields and ASCII case in PIA server names. The server
+    names must appear in the same order, and all other submitted values must match.
+    """
 
     def matches(actual: object, expected: object, path: tuple[str, ...]) -> bool:
-        # Gluetun normalizes PIA server names on startup; other submitted values stay exact.
+        """Match submitted fields, allowing Gluetun to lowercase PIA server names."""
         if path == ("provider", "server_selection", "names"):
             return (
                 is_list(actual)

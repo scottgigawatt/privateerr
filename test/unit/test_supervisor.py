@@ -525,6 +525,21 @@ class RecoveryTests(unittest.TestCase):
         endpoint["endpoint_ip"] = "198.51.100.99"
         self.assertFalse(contains_settings(active, expected))
 
+        # A malformed response must not match a saved server list.
+        for names, expected_name in (
+            ("example-one", "Example-One"),
+            ([None], "Example-One"),
+            (["Example-\u00c9"], "example-\u00e9"),
+            ([123], "Example-One"),
+        ):
+            with self.subTest(names=names):
+                self.assertFalse(
+                    contains_settings(
+                        {"provider": {"server_selection": {"names": names}}},
+                        {"provider": {"server_selection": {"names": [expected_name]}}},
+                    )
+                )
+
         # The same field name elsewhere is not a PIA server selection.
         self.assertFalse(contains_settings({"names": ["example-one"]}, {"names": ["Example-One"]}))
 
