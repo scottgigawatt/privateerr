@@ -23,7 +23,13 @@ from unittest.mock import Mock, patch
 from privateerr.client import APIUnavailable, CatalogUnavailable, Client
 from privateerr.config import Config, ConfigurationError
 from privateerr.diagnostics import FileOperationError
-from privateerr.settings import ConnectionSettings, InvalidSettings, Store, connection_settings
+from privateerr.settings import (
+    ConnectionSettings,
+    InvalidSettings,
+    Store,
+    connection_settings,
+    contains_settings,
+)
 from privateerr.supervisor import (
     Endpoint,
     GenerationFailed,
@@ -491,9 +497,56 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(self.store.pending.exists())
         self.assertEqual(self.store.saved_settings(), self.original)
 
+    def test_only_pia_server_names_ignore_case(self):
+        """Preserve the list shape and reject changes to identities, addresses, or keys."""
+
+        expected = copy.deepcopy(self.original)
+        expected["provider"]["server_selection"]["names"] = ["Example-One", "Example-Two"]
+        active = copy.deepcopy(expected)
+        selection = active["provider"]["server_selection"]
+        selection["names"] = ["example-one", "example-two"]
+        self.assertTrue(contains_settings(active, expected))
+
+        for names in (
+            ["example-two", "example-one"],
+            ["example-one"],
+            ["example-one", "other"],
+        ):
+            with self.subTest(names=names):
+                selection["names"] = names
+                self.assertFalse(contains_settings(active, expected))
+
+        selection["names"] = ["example-one", "example-two"]
+        endpoint = selection["wireguard"]
+        endpoint["public_key"] = endpoint["public_key"].swapcase()
+        self.assertFalse(contains_settings(active, expected))
+
+        endpoint["public_key"] = expected["provider"]["server_selection"]["wireguard"]["public_key"]
+        endpoint["endpoint_ip"] = "198.51.100.99"
+        self.assertFalse(contains_settings(active, expected))
+
+        # A malformed response must not match a saved server list.
+        for names, expected_name in (
+            ("example-one", "Example-One"),
+            ([None], "Example-One"),
+            (["Example-\u00c9"], "example-\u00e9"),
+            ([123], "Example-One"),
+        ):
+            with self.subTest(names=names):
+                self.assertFalse(
+                    contains_settings(
+                        {"provider": {"server_selection": {"names": names}}},
+                        {"provider": {"server_selection": {"names": [expected_name]}}},
+                    )
+                )
+
+        # The same field name elsewhere is not a PIA server selection.
+        self.assertFalse(contains_settings({"names": ["example-one"]}, {"names": ["Example-One"]}))
+
     def test_uncertain_update_waits_for_matching_settings_and_health(self):
         """Retain an uncertain candidate until both API readback and health confirm success."""
 
+        self.candidate = fixture(self.root / "candidate", "198.51.100.11", "Example-Two")
         self.store.retain(self.root / "candidate", self.store.pending)
 
         # An unreachable API cannot establish whether the submitted update took effect.
@@ -502,8 +555,10 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(self.store.pending.exists())
         self.client.get.side_effect = None
 
-        # Matching readback alone is insufficient while the tunnel remains unhealthy.
-        self.client.get.return_value = self.candidate
+        # Gluetun can normalize names on readback; the tunnel must still be healthy.
+        active_candidate = copy.deepcopy(self.candidate)
+        active_candidate["provider"]["server_selection"]["names"] = ["example-two"]
+        self.client.get.return_value = active_candidate
         self.assertEqual(self.supervisor.resolve_pending(), Pending.UNHEALTHY)
         self.assertEqual(self.store.saved_settings(), self.original)
         self.client.healthy.return_value = True
@@ -610,7 +665,9 @@ class RecoveryTests(unittest.TestCase):
                 catalog(), "missing", "198.51.100.10", failed, pinned=True, forwarding=True
             )
 
-    def enable_forwarding_recovery(self, alternatives: tuple[int, ...] = (11, 12, 13)) -> None:
+    def enable_forwarding_recovery(
+        self, alternatives: tuple[int, ...] = (11, 12, 13), *, current_name: str = "example-one"
+    ) -> None:
         """Expose distinct addresses with shared names in a single eligible region."""
 
         self.supervisor.config = replace(
@@ -628,7 +685,7 @@ class RecoveryTests(unittest.TestCase):
                         "wg": [
                             {
                                 "ip": f"198.51.100.{n}",
-                                "cn": "example-one" if n == 10 else "example-two",
+                                "cn": current_name if n == 10 else "example-two",
                             }
                             for n in addresses
                         ]
@@ -652,13 +709,17 @@ class RecoveryTests(unittest.TestCase):
     def test_forwarding_switch_and_uncertain_update(self):
         """A healthy tunnel with a sustained empty lease can switch once and reconcile a lost reply."""
 
-        self.enable_forwarding_recovery()
+        # Gluetun lowercases live names on startup, while disk and the PIA catalog keep their case.
+        self.original = fixture(self.root / "saved", name="Example-One")
+        self.enable_forwarding_recovery(current_name="Example-One")
+        self.supervisor.config = replace(self.supervisor.config, forwarding_failure_seconds=120)
+
         self.client.apply.side_effect = APIUnavailable("request timed out")
         self.supervisor.step()
-        self.now = 4
+        self.now = 119
         self.supervisor.step()
         self.generator.generate.assert_not_called()
-        self.now = 5
+        self.now = 120
         self.supervisor.step()
         self.generator.generate.assert_called_once_with(
             Endpoint("198.51.100.11", "example-two", "ca")
@@ -673,12 +734,12 @@ class RecoveryTests(unittest.TestCase):
             **self.candidate,
             "provider": {**self.provider, **self.candidate["provider"]},
         }
-        self.now = 20
+        self.now = 121
         self.supervisor.step()
         self.assertFalse(self.store.pending.exists())
         self.assertEqual(self.store.saved_settings(), self.candidate)
         self.client.has_forwarded_port.return_value = True
-        self.now = 25
+        self.now = 132
 
         with self.assertLogs("privateerr", level="INFO") as captured:
             self.supervisor.step()
