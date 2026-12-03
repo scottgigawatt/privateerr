@@ -80,15 +80,16 @@ COPY privateerr-date.sh             /usr/local/bin/date
 #
 # Refresh the pinned base from its stable repositories, then install the runtime.
 # Stable Alpine supplies the patched Python interpreter, runtime libraries, and PIA tools.
-# Require the reviewed OpenSSL security rebuild even when the base image is unchanged.
+# Require the reviewed BusyBox and OpenSSL security updates even when the base image is unchanged.
 #
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
         bash \
+        'busybox>=1.37.0-r32' \
         ca-certificates \
         curl \
-        'libcrypto3>=3.5.9-r1' \
-        'libssl3>=3.5.9-r1' \
+        'libcrypto3>=3.5.10-r0' \
+        'libssl3>=3.5.10-r0' \
         jq \
         openresolv \
         python3 \

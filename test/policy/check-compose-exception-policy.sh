@@ -38,7 +38,7 @@ awk -v expected_path='usr/local/lib/docker/cli-plugins/docker-compose' -v review
     state == 1 && $0 == "  - id: CVE-2026-78661" { state++; next }
     state == 2 && $0 == "    paths:" { state++; next }
     state == 3 && $0 == "      - " expected_path { state++; next }
-    state == 4 && $0 == "    expired_at: 2026-12-07" { state++; next }
+    state == 4 && $0 == "    expired_at: 2026-12-14" { state++; next }
     state == 5 && $0 == "    statement: >-" { state++; next }
     state == 6 && /^      [^[:space:]]/ { statement = statement substr($0, 7) " "; next }
     { invalid = 1 }

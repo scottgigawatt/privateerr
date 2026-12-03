@@ -2,24 +2,26 @@
 
 Use this page to assess published image findings, unreleased fixes, retained security controls, and the conditions for removing the temporary Compose exception. Privateerr uses only the Python standard library; validation and documentation tools belong to the test-only Buccaneerr image.
 
-## November 29, 2026 published image audit
+## December 3, 2026 published image audit
 
-Trivy 0.76.2 scanned the immutable runtime manifests of each published image for `linux/amd64`, `linux/arm64`, and `linux/arm/v7`. Each report matched the expected architecture and ARM variant. The comprehensive scan included every severity and unfixed finding with an empty ignore file. A separate precise scan applied the fixable HIGH/CRITICAL gate. Both used the November 29 database updated at 12:59 UTC.
+Trivy 0.76.2 scanned the immutable runtime manifests of each published image for `linux/amd64`, `linux/arm64`, and `linux/arm/v7`. Each report matched the expected architecture and ARM variant. The comprehensive scan included every severity and unfixed finding with an empty ignore file. A separate precise scan applied the fixable HIGH/CRITICAL gate. Both used the December 3 database updated at 19:06 UTC.
 
 | Published image | Index digest | Whole-image findings on each platform |
 | --- | --- | --- |
-| Privateerr 2.4.5 | `sha256:8ed7474a2211104552d4fe2a18f246270673da09b348e8c570df77faa76228b9` | 3 MEDIUM |
-| Privateerr edge | `sha256:88523ce34cca51ba9482e7b49a52afacd035c68739de4ead62851a16d551c2a6` | 0 |
-| Buccaneerr 2.4.5 | `sha256:4758820c18317af13f1cdfc36df1a662002b3e8bd3060264cd2bfdfc25645c89` | 1 HIGH, 7 MEDIUM, 2 UNKNOWN |
-| Buccaneerr edge | `sha256:75a60a08c6c41418da6bd2bdf2aea78e112bda962dc3915f117e0641e145135e` | 1 HIGH, 4 MEDIUM, 2 UNKNOWN |
+| Privateerr 2.4.5 | `sha256:8ed7474a2211104552d4fe2a18f246270673da09b348e8c570df77faa76228b9` | 7 HIGH, 7 MEDIUM, 6 LOW |
+| Privateerr edge | `sha256:dffd4becedcbe31ce89db135d53e2652d89df2e9fe6f6e99c97c488c048d58d6` | 7 HIGH, 4 MEDIUM, 6 LOW |
+| Buccaneerr 2.4.5 | `sha256:4758820c18317af13f1cdfc36df1a662002b3e8bd3060264cd2bfdfc25645c89` | 8 HIGH, 11 MEDIUM, 6 LOW, 2 UNKNOWN |
+| Buccaneerr edge | `sha256:b48e507078fc41cbb5e14657fddaf9821bbb4e711012d4894ff49bddd6a64e58` | 8 HIGH, 8 MEDIUM, 6 LOW, 2 UNKNOWN |
 
-The stable images identify revision `1a10c5e75e91c17c3aa6947ed7ca821fadcfbe7b`. They contain libexpat 2.10.0-r0, which Alpine fixed in 2.11.0-r0. Edge revision `b89b8a01b1e514e1d2ecc0d67338e4113b30d4d7` clears these three MEDIUM findings. All twelve published runtime manifests passed their filtered gate on November 29 using the policy for their published donors. The [bootstrap-wheel assessment](#python-bootstrap-wheel) covers vendored dependencies outside the whole-image totals.
+Stable images identify revision `1a10c5e75e91c17c3aa6947ed7ca821fadcfbe7b`. Edge images identify `f48f3a4951c0b847d3e106f532823fc7f0da10e5`. All twelve published manifests fail the fixable HIGH/CRITICAL gate on seven package findings. Three concern BusyBox 1.37.0-r31 and its shell and TLS helpers. Four concern OpenSSL libraries at 3.5.9-r1. Stable also retains three MEDIUM libexpat 2.10.0-r0 findings. The [bootstrap-wheel assessment](#python-bootstrap-wheel) covers additional vendored dependencies.
 
-## Candidate tool artifacts
+## Candidate image fixes
 
-Buccaneerr copies Docker CLI 29.10.1 from `docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25`. Its [official Compose 5.8.1 donor](https://github.com/docker/compose/releases/tag/v5.8.1) is the latest stable release assessed on November 29. It includes fixes for service readiness and shutdown hooks. Scheduled jobs require Docker Engine 29.10 or later with the jobs extension enabled. Privateerr declares no scheduled jobs.
+Both Dockerfiles require BusyBox 1.37.0-r32 and OpenSSL 3.5.10-r0 or later from signed Alpine 3.24 repositories. These requirements refresh the cached package installation layer. The candidate manifests also include libexpat 2.11.0-r0. A successful main publication delivers the fixes to `edge`. A stable release delivers them to `latest`.
 
-The three local Buccaneerr candidates each have one HIGH, four MEDIUM, and two UNKNOWN whole-image findings. Each contains a byte-for-byte copy of its reviewed Compose binary and passes the filtered gate with the single path-scoped exception.
+Across all three platforms, the production candidate has zero whole-image findings. Each Buccaneerr candidate has one HIGH, four MEDIUM, and two UNKNOWN findings in its Go tools. All six candidates pass the fixable HIGH/CRITICAL gate. The only suppressed finding is CVE-2026-78661 in the reviewed Compose binary.
+
+Buccaneerr uses Docker CLI 29.10.1 from `docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25` and the [official Compose 5.8.1 donor](https://github.com/docker/compose/releases/tag/v5.8.1). Privateerr declares no scheduled jobs, which require Docker Engine 29.10 or later with the jobs extension enabled.
 
 ## Remaining Go-tool findings
 
@@ -29,11 +31,11 @@ Compose also reports MEDIUM [CVE-2026-128085](https://github.com/open-telemetry/
 
 Alpine’s signed [actionlint 1.7.12-r3 package](https://pkgs.alpinelinux.org/package/edge/community/x86_64/actionlint) uses Go 1.27.3 and retains CVE-2026-97054. The current package has not adopted the patched runtime. Actionlint's [Windows-specific CVE-2026-39824](https://pkg.go.dev/vuln/GO-2026-5024) remains visible without an exception. Module metadata does not establish that every affected package is included or invoked by supported commands.
 
-## November 29, 2026 temporary Compose exception
+## December 3, 2026 temporary Compose exception
 
-The latest official Compose 5.8.1 binary embeds x/net 0.60.0. The [Go advisory](https://pkg.go.dev/vuln/GO-2026-6860) identifies four parser functions in `golang.org/x/net/html` and gives 0.62.0 as the first fixed version. The November 29 review found the affected package absent on every supported platform.
+The latest official Compose 5.8.1 binary embeds x/net 0.60.0. The [Go advisory](https://pkg.go.dev/vuln/GO-2026-6860) identifies four parser functions in `golang.org/x/net/html` and gives 0.62.0 as the first fixed version. The December 3 review found the affected package absent on every supported platform. Fresh extraction reproduced each donor checksum and symbol count below.
 
-The [temporary exception](https://github.com/scottgigawatt/privateerr/blob/main/.trivyignore.yaml) excludes only `CVE-2026-78661` at `usr/local/lib/docker/cli-plugins/docker-compose`. Its owner is `scottgigawatt`. It expires on **December 7, 2026 at 00:00 UTC** and applies only to Buccaneerr scans, which display suppressed findings. Production scans use no exceptions. Raw audits use `--ignorefile /dev/null`.
+The [temporary exception](https://github.com/scottgigawatt/privateerr/blob/main/.trivyignore.yaml) excludes only `CVE-2026-78661` at `usr/local/lib/docker/cli-plugins/docker-compose`. Its owner is `scottgigawatt`. It expires on **December 14, 2026 at 00:00 UTC** and applies only to Buccaneerr scans, which display suppressed findings. Production scans use no exceptions. Raw audits use `--ignorefile /dev/null`.
 
 ### Verify the reviewed binary
 
@@ -83,13 +85,13 @@ The [scope guard](https://github.com/scottgigawatt/privateerr/blob/main/test/pol
 | Date compatibility shim | The unmodified PIA token script still calls `date --date='1 day'`; the wrapper translates that syntax for BusyBox. |
 | Targeted Hadolint exceptions | DL3018 permits stable APK security refreshes. The two DL3064 comments cover non-secret Privateerr install-path names. |
 
-Both Dockerfiles refresh stable Alpine packages and require OpenSSL 3.5.9-r1 or later from those stable repositories. Buccaneerr fetches only Alpine's signed actionlint APK from a command-specific edge source; its dependencies and configured repositories remain on stable. Temporary pip and npm build packages are removed with their dependency groups. These controls keep test tooling out of production without altering upstream Python assets or inventory to reduce scanner counts.
+Buccaneerr fetches only Alpine's signed actionlint APK from a command-specific edge source; its dependencies and configured repositories remain on stable. Temporary pip and npm build packages are removed with their dependency groups. These controls keep test tooling out of production without altering upstream Python assets or inventory to reduce scanner counts.
 
 ## Installer dependency boundaries
 
 [Pip 26.3](https://github.com/pypa/pip/blob/26.3/NEWS.rst) was released on November 2. The [virtualenv 21.15.6 seed manifest](https://github.com/pypa/virtualenv/blob/21.15.6/src/virtualenv/seed/wheels/embed/__init__.py) selects its complete upstream wheel for Python 3.14; virtualenv 21.15.5 already selected the same wheel.
 
-Inspection of all six published Buccaneerr runtime manifests confirms that the active pip 26.3 wheel vendors msgpack 1.2.4 and urllib3 2.8.0, including their upstream fixes. Its SHA-256 is `f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13`. It still includes the `pkg_resources` subset recorded as setuptools 70.3.0. A separate metadata-guided scan with the November 29 database reports three version-level entries against that subset: one HIGH, one MEDIUM, and one LOW. These are outside the whole-image totals. A version-level advisory against the complete setuptools distribution does not prove that all affected modules exist in that subset.
+Inspection of all six published Buccaneerr runtime manifests confirms that the active pip 26.3 wheel vendors msgpack 1.2.4 and urllib3 2.8.0, including their upstream fixes. Its SHA-256 is `f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13`. It still includes the `pkg_resources` subset recorded as setuptools 70.3.0. A separate metadata-guided scan with the December 3 database reports three version-level entries against that subset: one HIGH, one MEDIUM, and one LOW. These are outside the whole-image totals. A version-level advisory against the complete setuptools distribution does not prove that all affected modules exist in that subset.
 
 Keep the upstream SBOM unchanged and distinguish inactive inventory entries from the installed files. Standalone package upgrades do not replace code vendored inside a wheel.
 
@@ -97,7 +99,7 @@ Keep the upstream SBOM unchanged and distinguish inactive inventory entries from
 
 The twelve published runtime manifests retain Alpine Python's separate `/usr/lib/python3.14/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl`. Its SHA-256 is `fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70` on every supported architecture of both images and channels. The archive includes msgpack 1.1.2, urllib3 2.7.0, and `pkg_resources` recorded as setuptools 70.3.0. Privateerr does not invoke `python3 -m ensurepip`, but the upstream archive remains available to that command.
 
-A metadata-guided scan of the wheel's unchanged `pip/_vendor/vendor.txt` with the November 29 database reports eight version-level entries: five HIGH, two MEDIUM, and one LOW. These entries are outside the whole-image counts and require code-path assessment, especially for the partial setuptools inventory.
+A metadata-guided scan of the wheel's unchanged `pip/_vendor/vendor.txt` with the December 3 database reports eight version-level entries: five HIGH, two MEDIUM, and one LOW. These entries are outside the whole-image counts and require code-path assessment, especially for the partial setuptools inventory.
 
 Updating virtualenv does not replace this package-owned bootstrap wheel. The [Alpine stable Python 3.14.10-r2 package](https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/python3) in the three Buccaneerr candidates retains the same archive and SHA-256. Preserve upstream assets and SBOMs, and reassess when a complete maintained Python package updates it; do not partially patch or rename a wheel to manufacture lower counts.
 
