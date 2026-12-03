@@ -7,16 +7,8 @@
 #                formatted across supported editors.
 #
 
-#
-# Indicates that this is the top-most EditorConfig file and that all
-# other EditorConfig files in subdirectories should be ignored.
-#
 root = true
 
-#
-# Repository-wide text encoding, line endings, whitespace, and space-based
-# indentation defaults.
-#
 [*]
 charset = utf-8
 end_of_line = lf
@@ -25,67 +17,31 @@ trim_trailing_whitespace = true
 indent_style = space
 
 #
-# Documentation and YAML use two-space indentation for compact nested content.
+# GitHub Actions workflows follow the same indentation as other YAML.
 #
-[*.{md,yml,yaml}]
+[*.{yaml,yml,md,toml,awk,jq}]
+indent_size = 2
+
+[*.{css,html,svg,js,jsx,mjs,cjs,ts,tsx,mts,cts}]
 indent_size = 2
 
 #
-# Markdown preserves intentional two-space hard line breaks.
+# Preserve deliberate Markdown hard breaks.
 #
 [*.md]
 trim_trailing_whitespace = false
 
-#
-# AWK programs use two-space indentation for readable rules and action blocks.
-#
-[*.awk]
-indent_size = 2
+[*.{sh,bash,py,pyi,json,jsonc,json5,webmanifest,conf}]
+indent_size = 4
 
-#
-# jq filters use two-space indentation for readable pipelines and objects.
-#
-[*.jq]
-indent_size = 2
-
-#
-# Web assets use the conventional two-space project style.
-#
-[*.{css,js}]
-indent_size = 2
-
-#
-# TOML arrays and nested values use two-space indentation.
-#
-[*.toml]
-indent_size = 2
-
-#
-# JSON, Python, and shell source use four-space indentation.
-#
-[*.{json,json5,py,sh}]
+[{Dockerfile,Dockerfile.*,*.Dockerfile}]
 indent_size = 4
 
 #
-# The generated detect-secrets baseline uses two-space JSON indentation.
+# The generated detect-secrets file uses two-space JSON.
 #
 [.secrets.baseline]
 indent_size = 2
 
-#
-# Dockerfile continuations use four-space indentation.
-#
-[{Dockerfile,**/Dockerfile}]
-indent_size = 4
-
-#
-# Git submodule declarations use Git's conventional tab indentation.
-#
-[.gitmodules]
-indent_style = tab
-
-#
-# Make recipes require literal tabs.
-#
-[Makefile]
+[{Makefile,*.mk,.gitmodules}]
 indent_style = tab
