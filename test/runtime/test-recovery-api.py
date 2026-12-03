@@ -87,7 +87,7 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
                     f"[Peer]\nPublicKey = {public_key}\nEndpoint = 192.0.2.1:51820\n"
                 )
                 (wireguard / "privateerr.env").write_text(
-                    "PIA_WG_SERVER_NAME=example-one\n"
+                    "PIA_WG_SERVER_NAME=Example-One\n"
                     "PIA_WG_ENDPOINT_IP=192.0.2.1\nPIA_WG_ENDPOINT_PORT=51820\n"
                 )
             else:
@@ -446,7 +446,7 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
             assert lease["ports"] in (None, [])
             assert request("GET", "/v1/portforward", authenticate=False)[0] == "401"
 
-            # Confirm the initial file-based registration can satisfy the supervisor's live identity check.
+            # Startup can normalize the mixed-case name from the saved registration.
             code, payload = request("GET", "/v1/vpn/settings")
             assert code == "200"
             saved = connection_settings(wireguard / "wg0.conf", wireguard / "privateerr.env")
