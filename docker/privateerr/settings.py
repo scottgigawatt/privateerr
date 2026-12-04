@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import TypedDict
 
 from .config import Config, ConfigurationError
-from .data import is_object, object_fields
+from .data import is_list, is_object, object_fields
 from .diagnostics import FileOperationError, filesystem_operation
 
 LOG = logging.getLogger("privateerr")
@@ -197,20 +197,43 @@ def region_description(metadata: Path) -> str:
 
 
 def contains_settings(active: object, candidate: object) -> bool:
-    """Compare submitted fields while allowing unrelated fields in Gluetun's response."""
+    """Check that Gluetun reports the submitted settings.
 
-    # Allow extra dictionary keys, but require lists and individual values to match exactly.
-    if is_object(candidate):
-        if not is_object(active):
-            return False
+    Ignore extra response fields and ASCII case in PIA server names. The server
+    names must appear in the same order, and all other submitted values must match.
+    """
 
-        active_fields = object_fields(active)
-        return all(
-            key in active_fields and contains_settings(active_fields[key], value)
-            for key, value in object_fields(candidate).items()
-        )
+    def matches(actual: object, expected: object, path: tuple[str, ...]) -> bool:
+        """Match submitted fields, allowing Gluetun to lowercase PIA server names."""
+        if path == ("provider", "server_selection", "names"):
+            return (
+                is_list(actual)
+                and is_list(expected)
+                and len(actual) == len(expected)
+                and all(
+                    isinstance(left, str)
+                    and isinstance(right, str)
+                    and left.isascii()
+                    and right.isascii()
+                    and left.lower() == right.lower()
+                    for left, right in zip(actual, expected, strict=True)
+                )
+            )
 
-    return active == candidate
+        # Allow extra dictionary keys, but require other lists and individual values to match.
+        if is_object(expected):
+            if not is_object(actual):
+                return False
+
+            actual_fields = object_fields(actual)
+            return all(
+                key in actual_fields and matches(actual_fields[key], value, (*path, key))
+                for key, value in object_fields(expected).items()
+            )
+
+        return actual == expected
+
+    return matches(active, candidate, ())
 
 
 class Store:
