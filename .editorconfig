@@ -8,14 +8,14 @@
 #
 
 #
-# Indicates that this is the top-most EditorConfig file and that all
-# other EditorConfig files in subdirectories should be ignored.
+# Stop the EditorConfig search at this repository root. A nested .editorconfig
+# can still override these settings for files in its directory tree.
 #
 root = true
 
 #
-# Repository-wide text encoding, line endings, whitespace, and space-based
-# indentation defaults.
+# Use UTF-8, Unix line endings, and a final newline throughout the repository.
+# Trim trailing whitespace and indent with spaces unless a rule below overrides it.
 #
 [*]
 charset = utf-8
@@ -25,33 +25,30 @@ trim_trailing_whitespace = true
 indent_style = space
 
 #
-# Documentation and YAML use two-space indentation for compact nested content.
+# Use two spaces for nested Markdown content and all YAML, including Compose
+# files and GitHub Actions workflows.
 #
 [*.{md,yml,yaml}]
 indent_size = 2
 
 #
-# Markdown preserves intentional two-space hard line breaks.
+# Preserve trailing spaces in Markdown so intentional two-space hard breaks
+# survive an editor save.
 #
 [*.md]
 trim_trailing_whitespace = false
 
 #
-# AWK programs use two-space indentation for readable rules and action blocks.
+# Use two spaces for AWK action blocks and for nested expressions in jq filters.
 #
-[*.awk]
+[*.{awk,jq}]
 indent_size = 2
 
 #
-# jq filters use two-space indentation for readable pipelines and objects.
+# Web assets share a two-space indent across stylesheets, HTML and SVG markup,
+# and JavaScript and TypeScript source, including JSX and TSX.
 #
-[*.jq]
-indent_size = 2
-
-#
-# Web assets use the conventional two-space project style.
-#
-[*.{css,js}]
+[*.{css,html,svg,js,jsx,mjs,cjs,ts,tsx,mts,cts}]
 indent_size = 2
 
 #
@@ -61,9 +58,10 @@ indent_size = 2
 indent_size = 2
 
 #
-# JSON, Python, and shell source use four-space indentation.
+# JSON files, including editor settings, JSON5, and web manifests, use four
+# spaces for nested values. Service configuration files use the same width.
 #
-[*.{json,json5,py,sh}]
+[*.{json,jsonc,json5,webmanifest,conf}]
 indent_size = 4
 
 #
@@ -73,19 +71,22 @@ indent_size = 4
 indent_size = 2
 
 #
-# Dockerfile continuations use four-space indentation.
+# Use four spaces for Python blocks, including type stubs, and for control
+# flow and function bodies in POSIX shell and Bash scripts.
 #
-[{Dockerfile,**/Dockerfile}]
+[*.{py,pyi,sh,bash}]
 indent_size = 4
 
 #
-# Git submodule declarations use Git's conventional tab indentation.
+# Use four spaces for continuation lines in Dockerfiles, including named
+# variants such as Dockerfile.test and test.Dockerfile.
 #
-[.gitmodules]
-indent_style = tab
+[{Dockerfile,Dockerfile.*,*.Dockerfile}]
+indent_size = 4
 
 #
-# Make recipes require literal tabs.
+# Make recipes require literal tabs, including recipes in .mk include files.
+# Git submodule declarations use tabs to match Git's conventional formatting.
 #
-[Makefile]
+[{Makefile,*.mk,.gitmodules}]
 indent_style = tab
