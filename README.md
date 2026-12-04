@@ -11,46 +11,66 @@ Privateerr packages the unmodified [Private Internet Access (PIA) manual connect
 </p>
 
 <p align="center">
-  <a href="https://github.com/scottgigawatt/privateerr/stargazers"><img src="https://img.shields.io/github/stars/scottgigawatt/privateerr?label=Treasure%20Hunters&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="GitHub stars: Treasure Hunters" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/forks"><img src="https://img.shields.io/github/forks/scottgigawatt/privateerr?label=Mutinous%20Forks&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="GitHub forks: Mutinous Forks" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/watchers"><img src="https://img.shields.io/github/watchers/scottgigawatt/privateerr?label=Crow%27s%20Nest%20Lookouts&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="GitHub watchers: Crow&#x27;s Nest Lookouts" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/releases/latest"><img src="https://img.shields.io/github/v/release/scottgigawatt/privateerr?label=Latest%20Treasure%20Map&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="Latest Privateerr release" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/stargazers"><img src="https://img.shields.io/github/stars/scottgigawatt/privateerr?label=Stars&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="GitHub stars" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/forks"><img src="https://img.shields.io/github/forks/scottgigawatt/privateerr?label=Forks&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="GitHub forks" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/watchers"><img src="https://img.shields.io/github/watchers/scottgigawatt/privateerr?label=Watchers&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="GitHub watchers" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/releases/latest"><img src="https://img.shields.io/github/v/release/scottgigawatt/privateerr?label=Release&amp;style=social&amp;logo=github&amp;logoColor=181717" alt="Latest Privateerr release" /></a>
 </p>
 
 <p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/scottgigawatt/privateerr?label=Legal%20Scroll&amp;style=flat&amp;logo=apache&amp;logoColor=white&amp;color=D7263D&amp;labelColor=D7263D" alt="Legal Scroll: Apache 2.0 license" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/commits/main"><img src="https://img.shields.io/github/last-commit/scottgigawatt/privateerr?label=Last%20Plunder&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;color=C45100&amp;labelColor=C45100" alt="Date of the last commit to main" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr"><img src="https://img.shields.io/github/repo-size/scottgigawatt/privateerr?label=Cargo%20Hold&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=8C6900&amp;labelColor=8C6900" alt="Repository size" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/releases/latest"><img src="https://img.shields.io/github/release-date/scottgigawatt/privateerr?label=Release%20date&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=D7263D&amp;labelColor=D7263D" alt="Date of latest release" /></a>
+  <a href="https://hub.docker.com/r/scottgigawatt/privateerr/tags"><img src="https://img.shields.io/docker/v/scottgigawatt/privateerr?label=Docker%20tag&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;sort=semver&amp;color=CF3823&amp;labelColor=CF3823" alt="Latest semantic-version image tag" /></a>
+  <a href="https://hub.docker.com/r/scottgigawatt/privateerr/tags"><img src="https://img.shields.io/docker/image-size/scottgigawatt/privateerr?label=Release%20size&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;sort=semver&amp;arch=amd64&amp;color=C74B09&amp;labelColor=C74B09" alt="Compressed linux/amd64 size of latest semantic-version image" /></a>
+  <a href="https://hub.docker.com/r/scottgigawatt/privateerr/tags"><img src="https://img.shields.io/docker/image-size/scottgigawatt/privateerr/latest?label=Latest%20size&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;arch=amd64&amp;color=B45800&amp;labelColor=B45800" alt="Compressed linux/amd64 size of the latest image alias" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/validate-pr.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/validate-pr.yml?label=PR%20Inspection&amp;event=pull_request&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=527C00&amp;labelColor=527C00" alt="Latest pull-request validation status" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/codeql-actions.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/codeql-actions.yml?label=CodeQL&amp;branch=main&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=16823B&amp;labelColor=16823B" alt="CodeQL on main" /></a>
-  <a href="https://www.bestpractices.dev/projects/13442"><img src="https://img.shields.io/cii/summary/13442?label=OpenSSF%20Best%20Practices&amp;style=flat&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyIDMgNnY2YzAgNSA0IDggOSAxMCA1LTIgOS01IDktMTBWNnptLTEgMTQtNC00IDItMiAyIDIgNC00IDIgMnoiLz48L3N2Zz4%3D&amp;logoColor=white&amp;color=008271&amp;labelColor=008271" alt="OpenSSF Best Practices badge" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/compare"><img src="https://img.shields.io/github/commits-since/scottgigawatt/privateerr/latest/main?label=Commits%20since%20release&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;sort=semver&amp;color=9C6200&amp;labelColor=9C6200" alt="Commits on main since latest release" /></a>
+  <a href="https://hub.docker.com/r/scottgigawatt/privateerr"><img src="https://img.shields.io/docker/pulls/scottgigawatt/privateerr?label=Docker%20pulls&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;color=846C00&amp;labelColor=846C00" alt="Privateerr image pulls on Docker Hub" /></a>
+  <a href="https://hub.docker.com/r/scottgigawatt/privateerr"><img src="https://img.shields.io/docker/stars/scottgigawatt/privateerr?label=Docker%20stars&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;color=6B7400&amp;labelColor=6B7400" alt="Docker Hub image stars" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/commits/main"><img src="https://img.shields.io/github/last-commit/scottgigawatt/privateerr?label=Last%20commit&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;color=527C00&amp;labelColor=527C00" alt="Date of the last commit to main" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Dockerized-Brig-007D9C?style=flat&amp;logo=docker&amp;logoColor=white&amp;color=007D9C&amp;labelColor=007D9C" alt="Dockerized brig" />
-  <img src="https://img.shields.io/badge/Battle--Tested-Synology%20%7C%20macOS-007D9C?style=flat&amp;logo=synology&amp;logoColor=white&amp;color=007D9C&amp;labelColor=007D9C" alt="Battle-tested on Synology and macOS" />
-  <img src="https://img.shields.io/badge/Cloaked-by%20PIA%20%26%20WireGuard-116DB4?style=flat&amp;logo=wireguard&amp;logoColor=white&amp;color=116DB4&amp;labelColor=116DB4" alt="Cloaked by PIA and WireGuard" />
+  <a href="https://github.com/scottgigawatt/privateerr/graphs/commit-activity"><img src="https://img.shields.io/github/commit-activity/y/scottgigawatt/privateerr?label=Commit%20activity&amp;style=flat&amp;logo=git&amp;logoColor=white&amp;color=387F19&amp;labelColor=387F19" alt="Commits during the past year" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/issues"><img src="https://img.shields.io/github/issues/scottgigawatt/privateerr?label=Open%20issues&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=1F8133&amp;labelColor=1F8133" alt="Open GitHub issues" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/scottgigawatt/privateerr?label=Closed%20issues&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=10824A&amp;labelColor=10824A" alt="Closed GitHub issues" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed/scottgigawatt/privateerr?label=Closed%20PRs&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=068262&amp;labelColor=068262" alt="Closed GitHub pull requests" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/build-and-push.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/build-and-push.yml?branch=main&amp;label=Privateerr%20build&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=3152C7&amp;labelColor=3152C7" alt="Privateerr build status on main" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/pages.yml?label=Docs%20deploy&amp;branch=main&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=5138B6&amp;labelColor=5138B6" alt="Documentation deployment status on main" /></a>
-  <a href="https://hub.docker.com/r/scottgigawatt/privateerr"><img src="https://img.shields.io/docker/pulls/scottgigawatt/privateerr?label=Privateerr%20pulls&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;color=7C3BB3&amp;labelColor=7C3BB3" alt="Privateerr image pulls on Docker Hub" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/scottgigawatt/privateerr?label=License&amp;style=flat&amp;logo=apache&amp;logoColor=white&amp;color=008177&amp;labelColor=008177" alt="Apache 2.0 license" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/tree/main"><img src="https://img.shields.io/github/languages/code-size/scottgigawatt/privateerr?label=Code%20size&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=007F8A&amp;labelColor=007F8A" alt="Repository code size" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr"><img src="https://img.shields.io/github/repo-size/scottgigawatt/privateerr?label=Repo%20size&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;color=007D9C&amp;labelColor=007D9C" alt="Repository size" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/validate-pr.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/validate-pr.yml?label=Validation&amp;event=pull_request&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=156BAE&amp;labelColor=156BAE" alt="Latest pull-request validation status" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/scottgigawatt/privateerr/pkgs/container/privateerr"><img src="https://img.shields.io/badge/Fleet-amd64%20%7C%20arm64%20%7C%20arm%2Fv7-A32BA3?style=flat&amp;logo=docker&amp;logoColor=white&amp;color=A32BA3&amp;labelColor=A32BA3" alt="Privateerr images for amd64, arm64, and arm/v7" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/build-and-push.yml"><img src="https://img.shields.io/badge/Bilge%20Check-Trivy-C42878?style=flat&amp;logo=aqua&amp;logoColor=white&amp;color=C42878&amp;labelColor=C42878" alt="Container images scanned with Trivy" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/codeql-actions.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/codeql-actions.yml?label=CodeQL&amp;branch=main&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=2A58C1&amp;labelColor=2A58C1" alt="CodeQL on main" /></a>
+  <a href="https://www.bestpractices.dev/projects/13442"><img src="https://img.shields.io/cii/summary/13442?label=OpenSSF%20Best%20Practices&amp;style=flat&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyIDMgNnY2YzAgNSA0IDggOSAxMCA1LTIgOS01IDktMTBWNnptLTEgMTQtNC00IDItMiAyIDIgNC00IDIgMnoiLz48L3N2Zz4%3D&amp;logoColor=white&amp;color=3A4BC2&amp;labelColor=3A4BC2" alt="OpenSSF Best Practices badge" /></a>
+  <img src="https://img.shields.io/badge/Container-Docker-007D9C?style=flat&amp;logo=docker&amp;logoColor=white&amp;color=483FBB&amp;labelColor=483FBB" alt="Runs in Docker" />
+  <img src="https://img.shields.io/badge/Tested%20on-Synology%20%7C%20macOS-007D9C?style=flat&amp;logo=synology&amp;logoColor=white&amp;color=5738B6&amp;labelColor=5738B6" alt="Tested on Synology and macOS" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/VPN-PIA%20%26%20WireGuard-116DB4?style=flat&amp;logo=wireguard&amp;logoColor=white&amp;color=6A3AB4&amp;labelColor=6A3AB4" alt="VPN: PIA and WireGuard" />
+  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/build-and-push.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/build-and-push.yml?branch=main&amp;label=Image%20build&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=7C3BB3&amp;labelColor=7C3BB3" alt="Privateerr build status on main" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/pages.yml?label=Docs%20deploy&amp;branch=main&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=8D34AC&amp;labelColor=8D34AC" alt="Documentation deployment status on main" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/pkgs/container/privateerr"><img src="https://img.shields.io/badge/Platforms-amd64%20%7C%20arm64%20%7C%20arm%2Fv7-A32BA3?style=flat&amp;logo=docker&amp;logoColor=white&amp;color=9D2DA5&amp;labelColor=9D2DA5" alt="Privateerr images for amd64, arm64, and arm/v7" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/build-and-push.yml"><img src="https://img.shields.io/badge/Image%20scan-Trivy-C42878?style=flat&amp;logo=aqua&amp;logoColor=white&amp;color=AC2A97&amp;labelColor=AC2A97" alt="Container images scanned with Trivy" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/pkgs/container/buccaneerr"><img src="https://img.shields.io/badge/Buccaneerr%20tag-latest-D7263D?style=flat&amp;logo=docker&amp;logoColor=white&amp;color=BB2984&amp;labelColor=BB2984" alt="Published companion test-image alias on GHCR" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/pkgs/container/buccaneerr"><img src="https://img.shields.io/badge/dynamic/xml?label=Buccaneerr%20size&amp;style=flat&amp;logo=docker&amp;logoColor=white&amp;url=https%3A%2F%2Fghcr-badge.egpl.dev%2Fscottgigawatt%2Fbuccaneerr%2Fsize%3Ftag%3Dlatest&amp;query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D&amp;color=C72975&amp;labelColor=C72975" alt="Compressed size of the first runnable platform manifest of the latest Buccaneerr test image" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr"><img src="https://img.shields.io/badge/dynamic/xml?label=Badge%20views&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;url=https%3A%2F%2Fvisitor-badge.laobi.icu%2Fbadge%3Fpage_id%3Dscottgigawatt.privateerr&amp;query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D&amp;color=CE2C6D&amp;labelColor=CE2C6D" alt="Cached visitor-badge request count, not unique visitors" /></a>
 </p>
 
 <p align="center">─── ⛧ ───</p>
 
 <p align="center">
   <em>🕵️ VPN in Tartarus? Summon the network necromancers in</em>
-  <a href="https://discord.gg/BpEGzWwGYf"><img src="https://img.shields.io/discord/1403601106315116626?label=%F0%9F%94%A5HADES%F0%9F%94%A5&amp;style=flat&amp;logo=discord&amp;logoColor=white&amp;color=D62F65&amp;labelColor=D62F65" alt="HADES Discord community" align="absmiddle" /></a>
+  <a href="https://discord.gg/BpEGzWwGYf"><img src="https://img.shields.io/discord/1403601106315116626?label=HADES%20Discord&amp;style=flat&amp;logo=discord&amp;logoColor=white&amp;color=D62F65&amp;labelColor=D62F65" alt="HADES Discord community" align="absmiddle" /></a>
 </p>
 <!-- markdownlint-enable MD033 -->
 
