@@ -328,6 +328,16 @@ jobs:
           exit-code: 1
 
       #
+      # Use the Dockerfile label for both the platform images and the GHCR index.
+      #
+      - name: "Read the Privateerr cargo description 🏷️"
+        id: read-privateerr
+        shell: bash
+        run: |
+          description=$(sed -n 's/^[[:space:]]*org\.opencontainers\.image\.description="\([^"]*\)".*/\1/p' docker/Dockerfile)
+          printf 'description=%s\n' "${description:?Missing Privateerr Dockerfile description}" >> "$GITHUB_OUTPUT"
+
+      #
       # Derive matching edge, commit, and semantic-version tags for the
       # production and test images from the current Git reference.
       #
@@ -336,6 +346,8 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6
         with:
           images: ${{ env.PRIVATEERR_IMAGE_REF }}
+          labels: |
+            org.opencontainers.image.description=${{ steps.read-privateerr.outputs.description }}
           flavor: |
             latest=auto
           tags: |
@@ -346,6 +358,16 @@ jobs:
             type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
 
       #
+      # Use the Dockerfile label for both the platform images and the GHCR index.
+      #
+      - name: "Read the Buccaneerr cargo description 🏷️"
+        id: read-buccaneerr
+        shell: bash
+        run: |
+          description=$(sed -n 's/^[[:space:]]*org\.opencontainers\.image\.description="\([^"]*\)".*/\1/p' test/Dockerfile)
+          printf 'description=%s\n' "${description:?Missing Buccaneerr Dockerfile description}" >> "$GITHUB_OUTPUT"
+
+      #
       # Derive the matching release-channel tags for the Buccaneerr image.
       #
       - name: "Chart Buccaneerr Tags 🗺️"
@@ -353,6 +375,8 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6
         with:
           images: ${{ env.BUCCANEERR_IMAGE_REF }}
+          labels: |
+            org.opencontainers.image.description=${{ steps.read-buccaneerr.outputs.description }}
           flavor: |
             latest=auto
           tags: |
@@ -378,7 +402,7 @@ jobs:
           labels: ${{ steps.meta-privateerr.outputs.labels }}
           annotations: |
             index:org.opencontainers.image.title=Privateerr
-            index:org.opencontainers.image.description=Privateerr generates PIA WireGuard configs and Gluetun metadata from unmodified PIA manual connection scripts.
+            index:org.opencontainers.image.description=${{ steps.read-privateerr.outputs.description }}
             index:org.opencontainers.image.source=https://github.com/${{ github.repository }}
             index:org.opencontainers.image.documentation=https://github.com/${{ github.repository }}#readme
           build-args: |
@@ -390,6 +414,18 @@ jobs:
             IMAGE_VERSION=${{ steps.meta-privateerr.outputs.version }}
           sbom: true
           provenance: true
+
+      - name: "Check the Privateerr cargo description 🏷️"
+        env:
+          IMAGE_REF: ${{ env.PRIVATEERR_IMAGE_REF }}
+          IMAGE_DIGEST: ${{ steps.publish-privateerr.outputs.digest }}
+          EXPECTED_DESCRIPTION: ${{ steps.read-privateerr.outputs.description }}
+        shell: bash
+        run: |
+          docker buildx imagetools inspect "$IMAGE_REF@$IMAGE_DIGEST" --raw |
+            jq -e --arg expected "$EXPECTED_DESCRIPTION" '
+              ($expected | length > 0) and (.manifests | length > 0) and
+              .annotations["org.opencontainers.image.description"] == $expected'
 
       #
       # Install the registry-native copy tool, then mirror every Privateerr
@@ -450,7 +486,7 @@ jobs:
           labels: ${{ steps.meta-buccaneerr.outputs.labels }}
           annotations: |
             index:org.opencontainers.image.title=Buccaneerr
-            index:org.opencontainers.image.description=Test-only Buccaneerr validator for Privateerr, Gluetun WireGuard, and PIA port-forwarding e2e checks.
+            index:org.opencontainers.image.description=${{ steps.read-buccaneerr.outputs.description }}
             index:org.opencontainers.image.source=https://github.com/${{ github.repository }}
             index:org.opencontainers.image.documentation=https://github.com/${{ github.repository }}#readme
           build-args: |
@@ -461,6 +497,18 @@ jobs:
             IMAGE_VERSION=${{ steps.meta-buccaneerr.outputs.version }}
           sbom: true
           provenance: true
+
+      - name: "Check the Buccaneerr cargo description 🏷️"
+        env:
+          IMAGE_REF: ${{ env.BUCCANEERR_IMAGE_REF }}
+          IMAGE_DIGEST: ${{ steps.publish-buccaneerr.outputs.digest }}
+          EXPECTED_DESCRIPTION: ${{ steps.read-buccaneerr.outputs.description }}
+        shell: bash
+        run: |
+          docker buildx imagetools inspect "$IMAGE_REF@$IMAGE_DIGEST" --raw |
+            jq -e --arg expected "$EXPECTED_DESCRIPTION" '
+              ($expected | length > 0) and (.manifests | length > 0) and
+              .annotations["org.opencontainers.image.description"] == $expected'
 
       #
       # Publish registry-backed build attestations for both image digests
