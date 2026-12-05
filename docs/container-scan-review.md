@@ -35,7 +35,9 @@ Alpine’s signed [actionlint 1.7.12-r3 package](https://pkgs.alpinelinux.org/pa
 
 The latest official Compose 5.8.1 binary embeds x/net 0.60.0. The [Go advisory](https://pkg.go.dev/vuln/GO-2026-6860) identifies four parser functions in `golang.org/x/net/html` and gives 0.62.0 as the first fixed version. The December 3 review found the affected package absent on every supported platform. Fresh extraction reproduced each donor checksum and symbol count below.
 
-The [temporary exception](https://github.com/scottgigawatt/privateerr/blob/main/.trivyignore.yaml) excludes only `CVE-2026-78661` at `usr/local/lib/docker/cli-plugins/docker-compose`. Its owner is `scottgigawatt`. It expires on **December 14, 2026 at 00:00 UTC** and applies only to Buccaneerr scans, which display suppressed findings. Production scans use no exceptions. Raw audits use `--ignorefile /dev/null`.
+The [temporary exception](https://github.com/scottgigawatt/privateerr/blob/main/.trivyignore.yaml) excludes only `CVE-2026-78661` at `usr/local/lib/docker/cli-plugins/docker-compose`. Its owner is `scottgigawatt`. It expires on **December 21, 2026 at 00:00 UTC** and applies only to Buccaneerr scans, which display suppressed findings. Production scans use no exceptions. Raw audits use `--ignorefile /dev/null`.
+
+On December 5, 2026, the [latest official Compose release](https://github.com/docker/compose/releases/tag/v5.8.1) was still 5.8.1. The published donor index and the three platform binaries matched the SHA-256 values below. Trivy 0.77.0 with the December 5 01:01 UTC database still reported CVE-2026-78661 in each Buccaneerr 2.5.0 and edge runtime manifest before applying the exception. All six production Privateerr manifests had zero whole-image findings. The matching binary hashes preserve the December 3 package and symbol evidence through this review.
 
 ### Verify the reviewed binary
 
