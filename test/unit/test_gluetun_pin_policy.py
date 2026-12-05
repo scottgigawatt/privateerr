@@ -57,7 +57,9 @@ class GluetunPinPolicyTests(unittest.TestCase):
     def test_matching_defaults_ignore_shell_overrides(self) -> None:
         """Policy checks the reviewed defaults even when operators select another image."""
 
-        self.assertEqual(self.run_policy().returncode, 0)
+        for selector in (PIN, "latest@sha256:" + "a" * 64):
+            with self.subTest(selector=selector):
+                self.assertEqual(self.run_policy(selector, selector).returncode, 0)
 
     def test_mismatched_versions_and_digests_fail(self) -> None:
         """A deployment bump cannot leave the real API suite testing an older image."""
@@ -69,12 +71,19 @@ class GluetunPinPolicyTests(unittest.TestCase):
                 self.assertIn("must match", result.stderr)
 
     def test_mutable_or_malformed_defaults_fail(self) -> None:
-        """Require release identity and a complete digest on both repository surfaces."""
+        """Reject invalid selectors even when both defaults match exactly."""
 
-        for selector in ("latest", "v3.41.3", "v3.41.3@sha256:abc", "latest@sha256:" + "a" * 64):
-            for deployment, runtime in ((selector, PIN), (PIN, selector)):
-                with self.subTest(selector=selector, deployment=deployment):
-                    self.assertNotEqual(self.run_policy(deployment, runtime).returncode, 0)
+        for selector in (
+            "latest",
+            "v3.41.3",
+            "v3.41.3@sha256:abc",
+            "latest@sha256:abc",
+            "edge@sha256:" + "a" * 64,
+        ):
+            with self.subTest(selector=selector):
+                result = self.run_policy(selector, selector)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("full SHA-256 digest", result.stderr)
 
     def test_missing_or_computed_test_default_fails(self) -> None:
         """Never execute test source to discover a dynamically selected image."""

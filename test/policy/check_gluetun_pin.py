@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-PIN = re.compile(r"v[0-9]+\.[0-9]+\.[0-9]+@sha256:[a-f0-9]{64}")
+PIN = re.compile(r"(?:latest|v[0-9]+\.[0-9]+\.[0-9]+)@sha256:[a-f0-9]{64}")
 
 
 def deployment_pin(root: Path) -> str:
@@ -72,7 +72,7 @@ def check(root: Path) -> None:
     deployment, runtime = deployment_pin(root), test_pin(root)
 
     if not PIN.fullmatch(deployment) or not PIN.fullmatch(runtime):
-        raise ValueError("Gluetun defaults require an exact release and full SHA-256 digest.")
+        raise ValueError("Use latest or vX.Y.Z with a full SHA-256 digest for Gluetun.")
 
     if deployment != runtime:
         raise ValueError("Deployment and API test Gluetun defaults must match.")
