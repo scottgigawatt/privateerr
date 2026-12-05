@@ -382,7 +382,7 @@ jobs:
             index:org.opencontainers.image.source=https://github.com/${{ github.repository }}
             index:org.opencontainers.image.documentation=https://github.com/${{ github.repository }}#readme
           build-args: |
-            ALPINE_TAG=3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+            ALPINE_TAG=3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
             PIA_BIN_HOME=/pia
             PRIVATEERR_BIN_HOME=/privateerr
             IMAGE_CREATED=${{ steps.build-scroll.outputs.created }}
@@ -454,7 +454,7 @@ jobs:
             index:org.opencontainers.image.source=https://github.com/${{ github.repository }}
             index:org.opencontainers.image.documentation=https://github.com/${{ github.repository }}#readme
           build-args: |
-            ALPINE_TAG=3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+            ALPINE_TAG=3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
             BUCCANEERR_BIN_HOME=/buccaneerr
             IMAGE_CREATED=${{ steps.build-scroll.outputs.created }}
             IMAGE_REVISION=${{ github.sha }}
