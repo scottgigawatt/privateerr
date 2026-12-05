@@ -87,7 +87,7 @@
     // Track image and npm pins that need explicit extraction patterns.
     //
     "customManagers": [
-        // Keep deployment and real API tests on the same reviewed Gluetun release.
+        // Keep deployment and real API tests on the same digest-pinned Gluetun image.
         {
             "customType": "regex",
             "managerFilePatterns": [

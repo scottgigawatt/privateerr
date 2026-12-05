@@ -31,10 +31,10 @@ Gluetun manages the forwarded port and qBittorrent update hook. By default Priva
 
 ## Recover a missing forwarded port
 
-Enable this option if you rely on incoming connections. When Gluetun has a healthy tunnel but cannot obtain a forwarded port, Privateerr can try another PIA server in the same region. Switching servers can briefly interrupt every application using the tunnel.
+The pinned Gluetun image [requests fresh forwarding data](https://github.com/passteque/gluetun/pull/3574) when PIA rejects a cached port binding. Enable Privateerr’s server switching if you rely on incoming connections. When Gluetun has a healthy tunnel but cannot obtain a forwarded port, Privateerr can try another PIA server in the same region. Switching servers can briefly interrupt every application using the tunnel.
 
 > [!WARNING]
-> Keep `PRIVATEERR_RECOVER_ON_PORT_FORWARD=false` with the example’s default Gluetun v3.41.3 image. During WireGuard shutdown, packets from established connections can leave the VPN. Before enabling server switching, use a Gluetun image that includes the [WireGuard shutdown fix](https://github.com/passteque/gluetun/pull/3510).
+> Before enabling server switching, check `GLUETUN_TAG` in your deployment’s `.env`. The image pinned in `example.env` includes the [WireGuard shutdown fix](https://github.com/passteque/gluetun/pull/3510). If your image lacks that fix, keep `PRIVATEERR_RECOVER_ON_PORT_FORWARD=false` because established connections can send traffic outside the VPN during shutdown.
 
 1. Start with the running Compose example and [automatic recovery enabled](#configure-recovery). Use a [Privateerr release](https://github.com/scottgigawatt/privateerr/releases) that includes forwarded-port recovery and a shared PIA server. Dedicated IPs stay on their assigned server. Check that your `.env` uses `PIA_PF=true`, `GLUETUN_VPN_PORT_FORWARDING=on`, and `GLUETUN_VPN_PORT_FORWARDING_PROVIDER="private internet access"`.
 2. Set the following in `.env`. By default, Privateerr waits five minutes for Gluetun to obtain a port. To change the wait, set `PRIVATEERR_PORT_FORWARD_FAILURE_SECONDS` to a value from 1 to 9999. In a custom Compose file, pass the opt-in setting to Privateerr, along with the timeout if you change it.
@@ -66,7 +66,7 @@ Privateerr tries up to two other server addresses, even when region selection is
 
 With recovery enabled, Privateerr reuses a valid saved `wg0.conf` and `privateerr.env` pair. Restarting does not select a new region or replace a healthy connection. Use the procedure below to change the current registration.
 
-The example selects a tested Gluetun release and multi-platform digest through `GLUETUN_TAG`. Set an explicit release or `latest` in `.env` only when you intend to test another image; the repository's compatibility checks cover its pinned default. Existing `.env` values remain authoritative. Gluetun uses the stable container name `${COMPOSE_PROJECT_NAME}-gluetun`, independent of the selected image.
+The example selects Gluetun’s `latest` tag with a tested multi-platform digest through `GLUETUN_TAG`. To use the tested build in an existing deployment, copy the complete `GLUETUN_TAG` setting from `example.env` into your `.env`. If you override the pin, verify that your selected build includes the required fixes. Gluetun uses the stable container name `${COMPOSE_PROJECT_NAME}-gluetun`, independent of the selected image.
 
 The example's `restart: unless-stopped` policy restarts exited services and brings them back after a host reboot unless explicitly stopped. Docker health failures alone do not restart containers. Recreate Privateerr, Gluetun, and qBittorrent together after image updates; recreating Gluetun alone can leave qBittorrent attached to its previous network.
 
