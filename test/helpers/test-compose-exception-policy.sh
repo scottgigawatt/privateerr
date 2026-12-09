@@ -64,7 +64,7 @@ reset_fixture
 #
 # Do not silently expand the reviewed CVE, binary path, expiry, or entry count.
 #
-for replacement in 's/CVE-2026-78661/CVE-2026-97045/' 's#usr/local/lib/docker/cli-plugins/docker-compose#usr/local/bin/other-tool#' 's/expired_at: 2026-12-21/expired_at: 2026-12-22/'; do
+for replacement in 's/CVE-2026-78661/CVE-2026-97045/' 's#usr/local/lib/docker/cli-plugins/docker-compose#usr/local/bin/other-tool#' 's/expired_at: 2027-01-04/expired_at: 2027-01-05/'; do
     sed "${replacement}" "${REPOSITORY_ROOT}/.trivyignore.yaml" > "${TEST_ROOT}/.trivyignore.yaml"
     require_rejection 'an expanded identifier, path, or expiry'
 done
