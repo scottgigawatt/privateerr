@@ -182,6 +182,11 @@ CMD ["python3", "-m", "validate_stack"]
 FROM tools AS docs
 
 #
+# Include the card font in the docs image so offline builds never fetch it.
+#
+RUN apk add --no-cache font-roboto=3.005-r0
+
+#
 # Install documentation tools in an isolated environment without changing Alpine's Python packages.
 #
 RUN apk add --no-cache --virtual .docs-build-deps py3-pip && \

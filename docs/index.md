@@ -8,9 +8,10 @@ The Privateerr container creates a PIA WireGuard configuration file and can refr
 
 ## Get a working stack
 
-[Follow the quickstart](https://github.com/scottgigawatt/privateerr/blob/main/README.md#quickstart) to clone the project, edit `.env`, and start the three published images. Finish by checking VPN health and signing in to qBittorrent.
+Clone the project, edit `.env`, and start the three published images. Finish by checking VPN health and signing in to qBittorrent. For a standalone WireGuard configuration, run Privateerr once and use the output with your VPN client.
 
-Only need a PIA WireGuard configuration file? [Run the published Privateerr image once](advanced-usage.md#generate-without-make), then use the output with your VPN client.
+[Follow the quickstart](https://github.com/scottgigawatt/privateerr/blob/main/README.md#quickstart){ .md-button .md-button--primary }
+[Generate WireGuard config](advanced-usage.md#generate-without-make){ .md-button }
 
 ## Run and maintain
 

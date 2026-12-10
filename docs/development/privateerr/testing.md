@@ -115,8 +115,8 @@ make docs
 git diff --check
 ```
 
-The docs target installs exact, SHA-256-verified dependencies in Buccaneerr's optional `docs` target. It mounts source read-only, builds without network access using `mkdocs build --strict`, and writes ignored `site/` output as the host user. It does not start the VPN stack or receive a Docker socket.
+The docs target installs exact, SHA-256-verified dependencies in Buccaneerr's optional `docs` target. It mounts source read-only, builds without network access using `zensical build --strict` with a fresh temporary cache, and writes ignored `site/` output as the host user. Use a full Git checkout for accurate page dates and author credits. The docs build does not start the VPN stack or receive a Docker socket.
 
-Use `make docs-serve` for preview at `http://127.0.0.1:8000`; override `DOCS_SERVE_ADDRESS=127.0.0.1:8001` for a port conflict. Stop with Ctrl+C. Inspect changed GitHub and Material rendering, links, anchors, tables, alerts, diagrams, and narrow layouts. Lint and strict compilation do not establish external-link validity or reader usability.
+Use `make docs-serve` for preview at `http://127.0.0.1:8000`; override `DOCS_SERVE_ADDRESS=127.0.0.1:8001` for a port conflict. Stop with Ctrl+C. Inspect changed GitHub and Zensical rendering, links, anchors, tables, alerts, diagrams, and narrow layouts. Lint and strict compilation do not establish external-link validity or reader usability.
 
 PR documentation builds are read-only. Pages deploys separately from `main` or an eligible release tag; this validation does not authorize deployment.

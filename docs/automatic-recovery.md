@@ -136,6 +136,8 @@ When Privateerr reuses saved files, it reports their saved region. A fresh regis
 
 Set values in `.env` using `example.env`. The supplied Compose example enables recovery; when running the image in your own deployment, enable `PRIVATEERR_AUTO_RECOVER` explicitly if you want monitoring.
 
+<div class="privateerr-sortable" markdown="1">
+
 | Variable | Example default | Purpose |
 | --- | --- | --- |
 | `PRIVATEERR_AUTO_RECOVER` | `true` | Enable the built-in supervisor's monitoring |
@@ -146,6 +148,8 @@ Set values in `.env` using `example.env`. The supplied Compose example enables r
 | `PRIVATEERR_RECOVERY_COOLDOWN_SECONDS` | `300` | Initial retry delay for a tunnel outage, doubling on failures to one hour |
 | `PRIVATEERR_PORT_FORWARD_FAILURE_SECONDS` | `300` | Seconds without a port before [forwarding recovery](#recover-a-missing-forwarded-port) can try another server |
 | `PRIVATEERR_GENERATION_TIMEOUT_SECONDS` | `180` | Generation deadline, in seconds |
+
+</div>
 
 Monitoring begins after the grace period. For a tunnel outage, Privateerr measures the threshold from the first unhealthy check. Gluetun's detection and retries add delay, so recovery can take several minutes. A healthy tunnel resets the outage timer. Manually stopping the VPN pauses both types of recovery. Restarting Privateerr resets process timers but does not repair storage or force a fresh registration.
 

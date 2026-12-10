@@ -35,7 +35,7 @@
   {% else %}
     <li class="md-tabs__item{% if section.active %} md-tabs__item--active{% endif %}">
       <a href="{{ destination.url | url }}" class="md-tabs__link">
-        {% set icon = config.extra.nav_icons.get(section.title) %}
+        {% set icon = config.extra.nav_icons[section.title] %}
         {% if icon %}
           <span aria-hidden="true">{% include ".icons/" ~ icon ~ ".svg" %}</span>
         {% endif %}

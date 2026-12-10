@@ -1,0 +1,18 @@
+{#
+  Copyright 2026 Scott Gigawatt
+
+  SPDX-License-Identifier: Apache-2.0
+
+  main.html: Link each published guide to its Git history.
+#}
+
+{% extends "base.html" %}
+
+{% block content %}
+  {{ super() }}
+  {% if page and page.edit_url %}
+    <p class="privateerr-page-history">
+      <a href="{{ page.edit_url | replace('/edit/', '/commits/') }}">Page history on GitHub</a>
+    </p>
+  {% endif %}
+{% endblock %}

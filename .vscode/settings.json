@@ -127,8 +127,12 @@
         "markupsafe",
         "mergedeep",
         "missin",
+        "llmstxt",
         "mkdocs",
         "mkdocstrings",
+        "Zensical",
+        "Roboto",
+        "tomli",
         "mktemp",
         "multiarch",
         "Navigatin",
@@ -352,12 +356,6 @@
     //
     "shellcheck.enable": true,
 
-    //
-    // Recognize MkDocs' Python formatter tag while keeping YAML schema validation.
-    //
-    "yaml.customTags": [
-        "tag:yaml.org,2002:python/name:pymdownx.superfences.fence_code_format"
-    ],
     "yaml.format.enable": true,
     "yaml.schemaStore.enable": true,
     "yaml.schemas": {
