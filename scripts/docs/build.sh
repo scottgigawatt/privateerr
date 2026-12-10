@@ -39,11 +39,20 @@ fi
 #
 set -- "${1:-}" --rm --init --read-only --cap-drop ALL \
     --security-opt no-new-privileges:true --tmpfs /tmp \
-    --user "$(id -u):$(id -g)" \
+    --tmpfs /workspace/.cache:mode=1777 --user "$(id -u):$(id -g)" \
     --volume "${repository_root}:/workspace:ro" --workdir /workspace \
     --env HOME=/tmp --env PYTHONDONTWRITEBYTECODE=1
 mode=$1
 shift
+
+#
+# A linked worktree points outside the source mount for its read-only Git history.
+#
+git_dir=$(git -C "${repository_root}" rev-parse --path-format=absolute --git-common-dir)
+
+if [ "${git_dir}" != "${repository_root}/.git" ]; then
+    set -- "$@" --volume "${git_dir}:${git_dir}:ro"
+fi
 
 #
 # Permit writes only to the requested output directory or disposable preview storage.
@@ -53,13 +62,14 @@ case "${mode}" in
         # Resolve the output directory before mounting it independently from read-only source.
         mkdir -p "${DOCS_SITE_PATH}"
         site_path=$(CDPATH='' cd -- "${DOCS_SITE_PATH}" && pwd)
+        # The tmpfs gives every build an empty cache and stays mounted throughout.
         exec "${DOCKER_BIN}" run "$@" --network none \
-            --volume "${site_path}:/site" \
-            --entrypoint mkdocs "${DOCS_IMAGE}" build --strict --clean --site-dir /site
+            --volume "${site_path}:/workspace/site" \
+            --entrypoint sh "${DOCS_IMAGE}" scripts/docs/render.sh build --strict
         ;;
     serve)
-        exec "${DOCKER_BIN}" run "$@" --publish "${DOCS_SERVE_ADDRESS}:8000" \
-            --entrypoint mkdocs "${DOCS_IMAGE}" serve --strict --dev-addr 0.0.0.0:8000
+        exec "${DOCKER_BIN}" run "$@" --publish "${DOCS_SERVE_ADDRESS}:8000" --tmpfs /workspace/site:mode=1777 \
+            --entrypoint sh "${DOCS_IMAGE}" scripts/docs/render.sh serve --dev-addr 0.0.0.0:8000
         ;;
     *)
         printf '%s\n' 'Usage: scripts/docs/build.sh install|build|serve' >&2

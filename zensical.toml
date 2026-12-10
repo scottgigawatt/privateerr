@@ -1,0 +1,232 @@
+#
+# Copyright 2025-2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# zensical.toml: Privateerr guides, navigation, and source-generated API reference.
+#
+
+#
+# Set the public identity and preserve existing routes and source links.
+#
+[project]
+site_name = "Privateerr Documentation"
+site_description = "Run Privateerr with Gluetun and qBittorrent, maintain your VPN stack, and explore developer guides."
+site_url = "https://scottgigawatt.github.io/privateerr/"
+copyright = "Copyright &copy; 2025-2026 Scott Gigawatt"
+repo_name = "scottgigawatt/privateerr"
+repo_url = "https://github.com/scottgigawatt/privateerr"
+edit_uri = "edit/main/docs/"
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = ["assets/js/sort-tables.js"]
+site_dir = "site"
+
+# Keep guide and API routes in their established order.
+nav = [
+  { "Start here" = [
+    { "Overview" = "index.md" },
+    { "Quickstart" = "https://github.com/scottgigawatt/privateerr/blob/main/README.md#quickstart" },
+  ] },
+  { "Operate" = [
+    { "Automatic recovery" = "automatic-recovery.md" },
+    { "Maintenance and images" = "advanced-usage.md" },
+  ] },
+  { "Develop" = [
+    { "Source overview" = "development/privateerr/index.md" },
+    { "Architecture" = "development/privateerr/architecture.md" },
+    { "Testing" = "development/privateerr/testing.md" },
+    { "Python documentation" = "development/privateerr/documentation.md" },
+    { "Contributing" = "CONTRIBUTING.md" },
+    { "Writing standards" = "documentation-style.md" },
+  ] },
+  { "Python reference" = [
+    { "Reference map" = "development/privateerr/reference/index.md" },
+    { "Configuration" = "development/privateerr/reference/config.md" },
+    { "HTTP client" = "development/privateerr/reference/client.md" },
+    { "JSON validation" = "development/privateerr/reference/data.md" },
+    { "Connection settings" = "development/privateerr/reference/settings.md" },
+    { "Filesystem diagnostics" = "development/privateerr/reference/diagnostics.md" },
+    { "Supervisor" = "development/privateerr/reference/supervisor.md" },
+    { "Script installation" = "development/privateerr/reference/scripts.md" },
+    { "Generation" = "development/privateerr/reference/generation.md" },
+    { "Logging" = "development/privateerr/reference/log.md" },
+  ] },
+  { "Project information" = [
+    { "Security" = "SECURITY.md" },
+    { "Container scan evidence" = "container-scan-review.md" },
+    { "Support" = "SUPPORT.md" },
+    { "Code of Conduct" = "CODE_OF_CONDUCT.md" },
+    { "Docker Hub overview" = "docker-hub-description.md" },
+  ] },
+]
+
+#
+# Use Zensical Modern with local system fonts and project-owned overrides.
+#
+[project.theme]
+variant = "modern"
+custom_dir = "overrides"
+language = "en"
+font = false
+features = [
+  "content.action.copy",
+  "content.action.edit",
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "search.highlight",
+  "search.share",
+  "toc.follow",
+  "navigation.tracking",
+]
+
+#
+# Use bundled icons for the header and page actions.
+#
+[project.theme.icon]
+logo = "material/ship-wheel"
+repo = "fontawesome/brands/github"
+edit = "material/pencil"
+view = "material/eye"
+
+#
+# Use the default palette with a manual toggle.
+#
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/weather-night"
+toggle.name = "Dim the lanterns"
+
+#
+# Use the slate palette with a manual toggle.
+#
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/white-balance-sunny"
+toggle.name = "Raise the sun"
+
+#
+# Keep tab and sidebar icons independent of child pages.
+#
+[project.extra.nav_icons]
+"Start here" = "material/ship-wheel"
+"Operate" = "material/cog-outline"
+"Develop" = "material/compass-outline"
+"Python reference" = "material/language-python"
+"Project information" = "material/information-outline"
+
+#
+# Credit page authors from local Git history without email links.
+#
+[project.plugins.git-authors]
+show_email_address = false
+add_co_authors = true
+
+#
+# Display revision and creation dates from local Git history.
+#
+[project.plugins.git-revision-date-localized]
+type = "date"
+enable_creation_date = true
+
+#
+# Export every public documentation page so copied guides keep working links.
+#
+[project.plugins.llmstxt.sections]
+Guides = ["index.md", "advanced-usage.md", "automatic-recovery.md"]
+Development = ["development/**/*.md", "project-guides/*.md"]
+"Project information" = [
+  "SECURITY.md",
+  "container-scan-review.md",
+  "SUPPORT.md",
+  "CODE_OF_CONDUCT.md",
+  "docker-hub-description.md",
+  "CONTRIBUTING.md",
+  "documentation-style.md",
+]
+
+#
+# Generate branded share cards for the home page and the recovery guide.
+#
+[project.plugins.social]
+cards_include = ["index.md", "automatic-recovery.md"]
+
+#
+# Use the project palette for share cards.
+#
+[project.plugins.social.cards_layout_options]
+background_color = "#102039"
+color = "#f6f9ff"
+
+#
+# Resolve Python API reference directives from source.
+#
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["docker"]
+
+#
+# Preserve API members, signatures, and cross-references.
+#
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+filters = ["!^_"]
+heading_level = 2
+inherited_members = false
+members_order = "source"
+merge_init_into_class = true
+separate_signature = true
+show_bases = true
+show_if_no_docstring = false
+show_root_full_path = false
+show_root_heading = true
+show_signature_annotations = true
+show_source = true
+show_symbol_type_heading = true
+show_symbol_type_toc = true
+signature_crossrefs = true
+
+#
+# Preserve GitHub alerts, linked headings, and formatted code examples.
+#
+[project.markdown_extensions]
+"abbr" = {}
+"admonition" = {}
+"attr_list" = {}
+"def_list" = {}
+"footnotes" = {}
+"md_in_html" = {}
+"tables" = {}
+"toc" = { "permalink" = true, "title" = "On this chart" }
+"pymdownx.details" = {}
+"pymdownx.highlight" = { "anchor_linenums" = true, "line_spans" = "__span", "pygments_lang_class" = true }
+"pymdownx.inlinehilite" = {}
+"pymdownx.quotes" = { "callouts" = true }
+"pymdownx.snippets" = { "base_path" = ["."], "check_paths" = true }
+"pymdownx.superfences" = { "custom_fences" = [{ "name" = "mermaid", "class" = "mermaid", "format" = "pymdownx.superfences.fence_code_format" }] }
+"pymdownx.tabbed" = { "alternate_style" = true }
+
+#
+# Preview selected linked headings without leaving the current guide.
+#
+[[project.markdown_extensions."zensical.extensions.preview".configurations]]
+targets.include = ["automatic-recovery.md", "advanced-usage.md"]

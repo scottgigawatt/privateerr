@@ -58,3 +58,4 @@ downloads/
 # Generated developer documentation is disposable; commit only its sources.
 #
 site/
+/.cache/

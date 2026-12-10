@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  *
- * extra.css: Developer chart-room palette and Material component refinements.
+ * extra.css: Privateerr palette and Zensical Modern component refinements.
  */
 
 /* Shared brand tokens and privacy-friendly system font stacks. */
@@ -41,7 +41,7 @@
   --privateerr-nav-heading-background: #223a5c;
   color-scheme: dark;
   --md-hue: 215;
-  --md-primary-fg-color: #102039;
+  --md-primary-fg-color: #9dccfa;
   --md-primary-fg-color--light: #294d78;
   --md-primary-fg-color--dark: #0c1729;
   --md-accent-fg-color: #badfff;
@@ -83,20 +83,14 @@ body::before {
   background: rgb(177 212 244 / 28%);
 }
 
-/* Give the global chrome a crisp chart-room identity. */
-.md-header,
-.md-tabs {
-  background-image: linear-gradient(115deg, #10213d 0%, #173b69 62%, #24598d 100%);
-}
-
+/* Retain Modern's page-colored chrome and use navy accents for identity. */
 .md-header {
-  border-bottom: 1px solid rgb(166 216 255 / 34%);
-  box-shadow: 0 0.35rem 1.4rem rgb(12 23 41 / 20%);
+  border-bottom: 1px solid var(--privateerr-border);
+  box-shadow: 0 0.2rem 1rem var(--privateerr-shadow);
 }
 
 .md-header__button.md-logo {
-  color: var(--privateerr-accent);
-  filter: drop-shadow(0 0.15rem 0.25rem rgb(0 0 0 / 28%));
+  color: var(--md-typeset-a-color);
 }
 
 .md-header__topic {
@@ -105,7 +99,7 @@ body::before {
 }
 
 .md-tabs {
-  border-bottom: 1px solid rgb(177 212 244 / 12%);
+  border-bottom: 1px solid var(--privateerr-border);
 }
 
 .md-tabs__link {
@@ -166,6 +160,24 @@ body::before {
   padding-bottom: 0.35rem;
 }
 
+/* Keep stacked actions distinct and preserve contrast on the dark palette. */
+.md-typeset .md-button {
+  margin-block-end: 0.4rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  color: var(--privateerr-ink);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary) {
+  color: var(--md-default-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .md-typeset a:not(.md-button):not(.headerlink) {
   text-decoration-color: transparent;
   text-decoration-thickness: 0.08em;
@@ -192,7 +204,7 @@ body::before {
   box-shadow: 0 0.45rem 1.35rem var(--privateerr-shadow);
 }
 
-/* Map GitHub-only alert types onto Material colors and bundled icons. */
+/* Map GitHub-only alert types onto theme colors and bundled icons. */
 .md-typeset .admonition.important,
 .md-typeset details.important {
   border-color: rgb(130 80 223);
@@ -428,4 +440,24 @@ body::before {
 #choose-compose-files-for-development + p + .md-typeset__scrollwrap td:nth-child(2) code {
   white-space: nowrap;
   word-break: normal;
+}
+
+/* Distinguish interactive headers and expose the current sort direction. */
+.privateerr-sortable th button {
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.privateerr-sortable th[aria-sort="ascending"] button::after {
+  content: " ↑";
+}
+
+.privateerr-sortable th[aria-sort="descending"] button::after {
+  content: " ↓";
+}
+
+.privateerr-page-history {
+  font-size: 0.8em;
 }

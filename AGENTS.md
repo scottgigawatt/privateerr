@@ -27,7 +27,7 @@ The base Compose file starts only the published Privateerr, Gluetun, and qBittor
 | `test/helpers/`, `test/stubs/` | Isolated automation tests and deterministic command stubs |
 | `test/examples/` | Checked-in example VPN files for test restoration |
 | `scripts/compose/`, `scripts/awk/` | Host-side preflight, lifecycle, backup, and configuration helpers |
-| `scripts/docs/`, `docs/`, `mkdocs.yml` | Documentation build driver, guides, and Material site configuration |
+| `scripts/docs/`, `docs/`, `zensical.toml` | Documentation build driver, guides, and Zensical site configuration |
 | `config/` | Service configuration, persistent bind mounts, and generated VPN state |
 | `.github/` | Workflows, workflow helpers, templates, Renovate policy, and CODEOWNERS |
 | `docker-compose.yml`, `example.env` | Self-contained published-image deployment and its ordered example settings |
@@ -178,11 +178,11 @@ Describe current behavior directly without historical comparisons, migration gui
 
 Public prose may be lightly pirate-themed. Commands, paths, UI labels, security/reporting instructions, warnings, destructive actions, and troubleshooting stay literal. Use one descriptive H1, sentence-case headings without skipped levels, numbered procedures, descriptive relative links, labelled fences, meaningful alt text, and one physical line per prose paragraph. Copyable commands use `sh` without prompts/prose comments. Keep prerequisites, secret-handling requirements, backup requirements, and risks visible before commands; never hide them in details.
 
-Shared pages use GitHub-flavored Markdown and native `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, or `CAUTION` alerts. Most pages need at most one or two; do not wrap routine commands. Quoted prose follows the marker directly; blank quoted lines delimit meaningful blocks. Material's configured `pymdownx.quotes` renders the same alerts. Keep unsupported site-only syntax out of GitHub-facing pages.
+Shared pages use GitHub-flavored Markdown and native `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, or `CAUTION` alerts. Most pages need at most one or two; do not wrap routine commands. Quoted prose follows the marker directly; blank quoted lines delimit meaningful blocks. Zensical uses `pymdownx.quotes` to render the same alerts. Keep unsupported site-only syntax out of GitHub-facing pages.
 
-Use the [local style guide](docs/documentation-style.md) for detail and [Python documentation conventions](docs/development/privateerr/documentation.md) for source contracts. Keep established convention filenames, normal articles lowercase kebab-case, source-generated API reference, ignored HTML, local Material layout/palette/accessibility, and exact hash-verified documentation tools in Buccaneerr. PR builds remain read-only and deployment separate.
+Use the [local style guide](docs/documentation-style.md) for detail and [Python documentation conventions](docs/development/privateerr/documentation.md) for source contracts. Keep established convention filenames, normal articles lowercase kebab-case, source-generated API reference, ignored HTML, Zensical Modern layout/palette/accessibility, and exact hash-verified documentation tools in Buccaneerr. PR builds remain read-only and deployment separate.
 
-For documentation changes run `scripts/compose/test.sh markdown`, `make spellcheck`, `make test-precommit`, `make docs`, and `git diff --check`. Check source claims, changed links/anchors, and affected GitHub/Material rendering, including narrow layouts. Evaluate whether readers can find the task, understand it, and recognize success; revise unresolved problems. Report unavailable checks. Lint/build success is not proof of usability, certification, or full ISO conformity.
+For documentation changes run `scripts/compose/test.sh markdown`, `make spellcheck`, `make test-precommit`, `make docs`, and `git diff --check`. Check source claims, changed links/anchors, and affected GitHub/Zensical rendering, including narrow layouts. Evaluate whether readers can find the task, understand it, and recognize success; revise unresolved problems. Report unavailable checks. Lint/build success is not proof of usability, certification, or full ISO conformity.
 
 ## Dependencies and workflows
 
@@ -204,7 +204,7 @@ Select checks from the actual changed behavior and recipes. Report exact command
 | Markdown | `scripts/compose/test.sh markdown` | Buccaneerr; offline, read-only source after image build |
 | All repository hooks | `make test-precommit` | Network, writable checkout, nested Docker access; hooks may fix files |
 | Spelling | `make spellcheck` | Buccaneerr CSpell using project vocabulary |
-| Guides, signatures, docstrings | `make docs` | Strict Material and API build; writes ignored `site/` output |
+| Guides, signatures, docstrings | `make docs` | Strict Zensical and API build; writes ignored `site/` output |
 | Python and shell quality | `make lint` | Ruff lint/format, strict Pyright, ShellCheck |
 | Strict Python types | `make test-types` | Pyright, not runtime validation |
 | Full offline suite | `make test` | Lint/types, helpers, policies, actionlint, and unit tests; no PIA credentials |
