@@ -126,6 +126,19 @@ toggle.icon = "material/white-balance-sunny"
 toggle.name = "Raise the sun"
 
 #
+# Link the maintainer profile and the public support community in the footer.
+#
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/scottgigawatt"
+name = "Scott Gigawatt on GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/discord"
+link = "https://discord.gg/BpEGzWwGYf"
+name = "Hades Discord community"
+
+#
 # Keep tab and sidebar icons independent of child pages.
 #
 [project.extra.nav_icons]

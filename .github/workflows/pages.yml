@@ -25,6 +25,7 @@ on:
       - ".github/workflows/pages.yml"
       - "docker/privateerr/**"
       - "docs/**"
+      - "overrides/**"
       - "Makefile"
       - "zensical.toml"
       - "requirements-docs.txt"
