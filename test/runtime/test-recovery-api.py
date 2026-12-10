@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 IMAGE = os.environ.get("PRIVATEERR_TEST_IMAGE", "privateerr:local")
 GLUETUN = os.environ.get(
     "GLUETUN_TEST_IMAGE",
-    "qmcgaw/gluetun:latest@sha256:ebc2f52f2a7bd31fa48f37fb68be2bd56718280171e1a6b6393f1fb168afef5c",
+    "qmcgaw/gluetun:latest@sha256:27a9e65748a81c727f20c582155b1e9d0d4257f007ec7ff168c4629524f6886f",
 )
 RUN_ID = f"privateerr-recovery-{uuid.uuid4().hex[:12]}"
 

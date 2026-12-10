@@ -21,7 +21,7 @@ Both Dockerfiles require BusyBox 1.37.0-r32 and OpenSSL 3.5.10-r0 or later from 
 
 Across all three platforms, the production candidate has zero whole-image findings. Each Buccaneerr candidate has one HIGH, four MEDIUM, and two UNKNOWN findings in its Go tools. All six candidates pass the fixable HIGH/CRITICAL gate. The only suppressed finding is CVE-2026-78661 in the reviewed Compose binary.
 
-Buccaneerr uses Docker CLI 29.10.1 from `docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25` and the [official Compose 5.8.1 donor](https://github.com/docker/compose/releases/tag/v5.8.1). Privateerr declares no scheduled jobs, which require Docker Engine 29.10 or later with the jobs extension enabled.
+The December 3 Buccaneerr candidates used Docker CLI 29.10.1 from `docker:29.10.1-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25` and the [official Compose 5.8.1 donor](https://github.com/docker/compose/releases/tag/v5.8.1). The [Buccaneerr Dockerfile](https://github.com/scottgigawatt/privateerr/blob/main/test/Dockerfile) defines the current CLI pin. Privateerr declares no scheduled jobs, which require Docker Engine 29.10 or later with the jobs extension enabled.
 
 ## Remaining Go-tool findings
 
