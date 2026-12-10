@@ -1,4 +1,4 @@
-# Security policy 🛡️🏴‍☠️
+# Security policy 🛡️
 
 Use this policy to report vulnerabilities privately and understand supported versions and image-security limits.
 
