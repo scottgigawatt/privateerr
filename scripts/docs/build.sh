@@ -57,6 +57,11 @@ fi
 #
 # Permit writes only to the requested output directory or disposable preview storage.
 #
+if [ "${mode}" = build ] || [ "${mode}" = serve ]; then
+    # Linux Docker requires mount points to exist inside the read-only source bind.
+    mkdir -p "${repository_root}/.cache" "${repository_root}/site"
+fi
+
 case "${mode}" in
     build)
         # Resolve the output directory before mounting it independently from read-only source.
