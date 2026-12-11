@@ -1,5 +1,5 @@
 ---
-icon: material/ship-wheel
+icon: material/shield-lock
 ---
 
 # Privateerr documentation 🏴‍☠️
