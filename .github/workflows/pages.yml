@@ -9,37 +9,17 @@
 name: "Publish the Developer Charts 📚🏴‍☠️"
 
 #
-# Publish only documentation-relevant changes merged to main or release tags
-# created from main. Pull requests continue to build documentation exclusively
-# through validate-pr.yml and never receive Pages deployment permissions.
+# Pull requests validate separately. Only published stable releases build Pages.
 #
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - "v*"
-    paths:
-      - ".github/discord/**"
-      - ".github/scripts/discord-notifier.sh"
-      - ".github/workflows/pages.yml"
-      - "docker/privateerr/**"
-      - "docs/**"
-      - "overrides/**"
-      - "Makefile"
-      - "zensical.toml"
-      - "requirements-docs.txt"
-      - ".dockerignore"
-      - "test/Dockerfile"
-      - "scripts/docs/**"
-      - "scripts/README.md"
-      - "test/README.md"
+  release:
+    types: [published]
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.event.release.prerelease && github.run_id || 'stable' }}
   cancel-in-progress: false
 
 jobs:
@@ -47,6 +27,7 @@ jobs:
   # Announce documentation updates without gating the build or deployment.
   #
   notify-start:
+    if: github.event.release.prerelease == false
     name: "Open the Reading Room 📣"
     runs-on: ubuntu-latest
     permissions:
@@ -88,36 +69,71 @@ jobs:
   # environment with Pages write permissions.
   #
   build:
+    if: github.event.release.prerelease == false
     name: "Draw the Developer Charts 🗺️"
     runs-on: ubuntu-latest
+    outputs:
+      release-tag: ${{ steps.release.outputs.tag }}
     permissions:
       contents: read
-
     steps:
       #
-      # Fetch the complete read-only history so release tags can be verified
-      # against the main branch before publication.
+      # Resolve after queueing so backfilled releases cannot roll Pages back.
+      #
+      - name: "Resolve the latest stable release 🔖"
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" \
+              --jq 'select(.draft == false and .prerelease == false) | .tag_name')
+          if ! [[ "$tag" =~ ^v(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$ ]]; then
+              printf 'Expected a published stable vX.Y.Z release, got %s.\n' "$tag" >&2
+              exit 1
+          fi
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+
+      #
+      # Check out the stable tag with full history for validation and credits.
       #
       - name: "Grab the Source Charts 📖"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          #
-          # Release-tag publication must inspect the complete main history.
-          #
+          ref: refs/tags/${{ steps.release.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
 
+      - name: "Verify the annotated stable tag 🔖"
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: .github/scripts/validate-release-tag.sh --release-tag "$RELEASE_TAG" --release-sha "$(git rev-parse HEAD)"
+
       #
-      # A matching tag name alone is insufficient: only release commits that
-      # already belong to main may publish the project documentation.
+      # Wait for the exact image and verify the source revision on every platform.
       #
-      - name: "Confirm the Release Tag Sailed from Main 🔖"
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: "Wait for the matching GHCR image 🛟"
+        timeout-minutes: 26
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
-          if ! git merge-base --is-ancestor "${GITHUB_SHA}^{commit}" origin/main; then
-              echo "::error::Release tags must point to a commit on main before publishing Pages."
-              exit 1
-          fi
+          set -euo pipefail
+          image="ghcr.io/$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]'):${RELEASE_TAG#v}"
+          revision=$(git rev-parse HEAD)
+          for attempt in {1..100}; do
+              if docker buildx imagetools inspect "$image" --format '{{json .Image}}' 2>/dev/null |
+                  jq -e --arg revision "$revision" '
+                      to_entries
+                      | length > 0 and all(.[].value;
+                          .config.Labels["org.opencontainers.image.revision"] == $revision)
+                  ' >/dev/null; then
+                  exit 0
+              fi
+              printf 'Waiting for %s at %s (%s/100).\n' "$image" "$revision" "$attempt"
+              sleep 15
+          done
+          printf 'The exact release image for %s is unavailable. Rerun after it publishes.\n' "$revision" >&2
+          exit 1
 
       #
       # Install only exact, hash-verified documentation dependencies.
@@ -163,9 +179,27 @@ jobs:
 
     steps:
       #
+      # A newer stable release may have arrived while the artifact was building.
+      #
+      - name: "Recheck the latest stable release 🔖"
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILT_TAG: ${{ needs.build.outputs.release-tag }}
+        run: |
+          set -eu
+          latest=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+          if [ "$latest" = "$BUILT_TAG" ]; then
+              printf 'publish=true\n' >> "$GITHUB_OUTPUT"
+          else
+              printf 'Skipping %s because the latest stable release is now %s.\n' "$BUILT_TAG" "$latest"
+          fi
+
+      #
       # Deploy the previously built artifact and expose its final public URL.
       #
       - name: "Publish the Developer Charts 🚀"
+        if: steps.latest.outputs.publish == 'true'
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5
 
@@ -175,7 +209,7 @@ jobs:
   #
   notify:
     name: "Report from the Chart Room 🦜"
-    if: always()
+    if: always() && needs.build.result != 'skipped'
     needs:
       - notify-start
       - build

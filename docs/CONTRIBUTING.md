@@ -46,7 +46,7 @@ Use `make test-types` for pinned containerized Pyright and `make lint` for Ruff 
 
 ## Build the developer documentation
 
-Use `make docs` for the strict Material/API build and `make docs-serve` for preview. Follow [documentation validation](development/privateerr/testing.md#validate-documentation) for spelling, links, rendering, and reader-task review. PRs validate without deploying; Pages deployment is separate.
+Use `make docs` for the strict Zensical/API build and `make docs-serve` for preview. Follow [documentation validation](development/privateerr/testing.md#validate-documentation) for spelling, links, rendering, and reader-task review. Pull requests validate the site. Publishing a stable GitHub release builds Pages from the latest stable tag once the matching image is available.
 
 <a id="release-tags"></a>
 
