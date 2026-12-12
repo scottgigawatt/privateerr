@@ -6,7 +6,7 @@
 # build-and-push.yml: Validate, publish, attest, mirror, and announce Privateerr.
 #
 
-name: "Hoist the Registry Sails 🏴‍☠️"
+name: "Build and publish container images"
 
 #
 # Publish relevant changes from main and semantic-version tags. The weekly run
@@ -49,7 +49,7 @@ jobs:
   # Delivery failures never change publication results or stop another destination.
   #
   notify-start:
-    name: "Open the Image Wardrobe 📣 (${{ matrix.image-name }}, ${{ matrix.profile }})"
+    name: "Send image start notification (${{ matrix.image-name }}, ${{ matrix.profile }})"
     if: (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
@@ -79,7 +79,7 @@ jobs:
       #
       # Read notification assets without retaining repository credentials.
       #
-      - name: "Unpack the Notification Wardrobe 🧰"
+      - name: "Check out notification helper"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -88,7 +88,7 @@ jobs:
       # Name only the two notification secrets and keep webhook values out of logs.
       # Guard both routes so an unset webhook cannot select the other server.
       #
-      - name: "Notify Discord: image pipeline started 📣"
+      - name: "Notify Discord: image pipeline started"
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ matrix.profile == 'image-primary' && secrets.DISCORD_WEBHOOK_URL || matrix.profile == 'image-secondary' && secrets.DISCORD_HADES_HOOK_URL || '' }}
@@ -120,7 +120,7 @@ jobs:
   # manifests, attestations, registry mirrors, and release notifications.
   #
   build-and-push:
-    name: "Pack the Cargo Hold 🧰"
+    name: "Build and publish container images"
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
@@ -184,7 +184,7 @@ jobs:
       # Check out complete history and the upstream PIA submodule without
       # retaining credentials. Helper scripts are invoked from this checkout.
       #
-      - name: "Grab the Treasure Map 🗺️"
+      - name: "Check out source"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           submodules: recursive
@@ -195,7 +195,7 @@ jobs:
       # Accept only annotated semantic-version tags whose commits already
       # belong to main before any release image can be published.
       #
-      - name: "Inspect the Release Chart 🧭"
+      - name: "Verify the release tag"
         id: release-check
         if: startsWith(github.ref, 'refs/tags/')
         run: |
@@ -207,19 +207,19 @@ jobs:
       # Prepare emulation, Buildx, and registry authentication for one
       # multi-architecture build across every supported platform.
       #
-      - name: "Summon Cross-Arch Cannons 🧨"
+      - name: "Set up cross-platform emulation"
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4
 
       #
       # Create the Buildx builder used by local validation and publication.
       #
-      - name: "Sharpen the Build Axe 🪓"
+      - name: "Set up Docker Buildx"
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
 
       #
       # Authenticate to GHCR with the job-scoped token before publishing images.
       #
-      - name: "Board the GHCR Galleon 🔐"
+      - name: "Sign in to GHCR"
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
@@ -230,7 +230,7 @@ jobs:
       # Seed static Compose defaults in an ephemeral environment file, then
       # expose dynamic OCI metadata through GitHub's runner environment.
       #
-      - name: "Ink the Build Scroll 📜"
+      - name: "Record the build timestamp"
         id: build-scroll
         run: |
           created=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
@@ -246,7 +246,7 @@ jobs:
       # Route local policy, helper, and Compose validation through the same
       # Make interface contributors use before building either image.
       #
-      - name: "Interrogate the Rigging 🧪"
+      - name: "Run repository validation"
         id: validate
         run: |
           make test
@@ -257,7 +257,7 @@ jobs:
       # Alias the local Privateerr build under this repository's name for checks.
       # Buccaneerr retains its companion image name.
       #
-      - name: "Hammer the Docker Hulls ⚒️"
+      - name: "Build local container images"
         id: local-build
         run: |
           make build
@@ -268,7 +268,7 @@ jobs:
       #
       # Run the credential-backed e2e voyage when both optional PIA secrets exist.
       #
-      - name: "Send the Test Ship to Sea 🌊"
+      - name: "Run image tests"
         id: runtime-check
         env:
           PIA_USER: ${{ secrets.PIA_USER }}
@@ -288,7 +288,7 @@ jobs:
       #
       # Always stop test resources and restore checked-in example configuration.
       #
-      - name: "Swab the Test Deck 🧽"
+      - name: "Clean up isolated test resources"
         id: cleanup
         if: always()
         run: make reset-test-stack
@@ -297,7 +297,7 @@ jobs:
       # Reject fixed HIGH or CRITICAL vulnerabilities before either image
       # can be tagged or sent to a registry.
       #
-      - name: "Inspect Privateerr for Bilge Rot 🔍"
+      - name: "Scan Privateerr for vulnerabilities"
         id: scan-privateerr
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
@@ -311,7 +311,7 @@ jobs:
       #
       # Apply the same fixed-vulnerability policy to the Buccaneerr test image.
       #
-      - name: "Inspect Buccaneerr for Bilge Rot 🔍"
+      - name: "Scan Buccaneerr for vulnerabilities"
         id: scan-buccaneerr
         env:
           TRIVY_SHOW_SUPPRESSED: "true"
@@ -330,7 +330,7 @@ jobs:
       #
       # Use the Dockerfile label for both the platform images and the GHCR index.
       #
-      - name: "Read the Privateerr cargo description 🏷️"
+      - name: "Read the Privateerr image description"
         id: read-privateerr
         shell: bash
         run: |
@@ -341,7 +341,7 @@ jobs:
       # Derive matching edge, commit, and semantic-version tags for the
       # production and test images from the current Git reference.
       #
-      - name: "Chart Privateerr Tags 🗺️"
+      - name: "Generate Privateerr image metadata"
         id: meta-privateerr
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6
         with:
@@ -360,7 +360,7 @@ jobs:
       #
       # Use the Dockerfile label for both the platform images and the GHCR index.
       #
-      - name: "Read the Buccaneerr cargo description 🏷️"
+      - name: "Read the Buccaneerr image description"
         id: read-buccaneerr
         shell: bash
         run: |
@@ -370,7 +370,7 @@ jobs:
       #
       # Derive the matching release-channel tags for the Buccaneerr image.
       #
-      - name: "Chart Buccaneerr Tags 🗺️"
+      - name: "Generate Buccaneerr image metadata"
         id: meta-buccaneerr
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6
         with:
@@ -390,7 +390,7 @@ jobs:
       # Build Privateerr once for all supported architectures, publish it
       # to GHCR, and attach index annotations, SBOM, and provenance data.
       #
-      - name: "Publish Privateerr to GHCR 💰"
+      - name: "Publish Privateerr to GHCR"
         id: publish-privateerr
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7
         with:
@@ -415,7 +415,7 @@ jobs:
           sbom: true
           provenance: true
 
-      - name: "Check the Privateerr cargo description 🏷️"
+      - name: "Verify the Privateerr index description"
         env:
           IMAGE_REF: ${{ env.PRIVATEERR_IMAGE_REF }}
           IMAGE_DIGEST: ${{ steps.publish-privateerr.outputs.digest }}
@@ -431,7 +431,7 @@ jobs:
       # Install the registry-native copy tool, then mirror every Privateerr
       # tag from GHCR to Docker Hub without rebuilding the image.
       #
-      - name: "Install Skopeo 🪞"
+      - name: "Install Skopeo"
         run: |
           sudo apt-get update
           sudo apt-get install --yes skopeo
@@ -439,7 +439,7 @@ jobs:
       #
       # Copy every published Privateerr manifest from GHCR to Docker Hub.
       #
-      - name: "Mirror Privateerr to Docker Hub 🪞"
+      - name: "Mirror Privateerr to Docker Hub"
         id: mirror
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -456,7 +456,7 @@ jobs:
       #
       # Fail publication unless both registries expose identical tag digests.
       #
-      - name: "Compare Registry Manifests 🔎"
+      - name: "Compare Registry Manifests"
         id: verify-mirror
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -474,7 +474,7 @@ jobs:
       # Publish the test-only Buccaneerr image to GHCR for every supported
       # architecture with its own SBOM and provenance data.
       #
-      - name: "Publish Buccaneerr to GHCR 💰"
+      - name: "Publish Buccaneerr to GHCR"
         id: publish-buccaneerr
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7
         with:
@@ -498,7 +498,7 @@ jobs:
           sbom: true
           provenance: true
 
-      - name: "Check the Buccaneerr cargo description 🏷️"
+      - name: "Verify the Buccaneerr index description"
         env:
           IMAGE_REF: ${{ env.BUCCANEERR_IMAGE_REF }}
           IMAGE_DIGEST: ${{ steps.publish-buccaneerr.outputs.digest }}
@@ -514,7 +514,7 @@ jobs:
       # Publish registry-backed build attestations for both image digests
       # after their multi-architecture manifests are available.
       #
-      - name: "Stamp Privateerr's Provenance Scroll 🧾"
+      - name: "Attest Privateerr build provenance"
         id: attest-privateerr
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:
@@ -525,7 +525,7 @@ jobs:
       #
       # Publish the equivalent registry-backed attestation for Buccaneerr.
       #
-      - name: "Stamp Buccaneerr's Provenance Scroll 🧾"
+      - name: "Attest Buccaneerr build provenance"
         id: attest-buccaneerr
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:
@@ -537,7 +537,7 @@ jobs:
       # Keep Docker Hub's landing page synchronized with the checked-in
       # public image documentation.
       #
-      - name: "Update Privateerr Docker Hub overview 📘"
+      - name: "Update Privateerr Docker Hub overview"
         id: overview
         uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa  # v5.0.0
         with:
@@ -551,7 +551,7 @@ jobs:
       # Export only validated short tags for notifications. Full references remain
       # local to the build and mirror steps; notification metadata cannot gate publication.
       #
-      - name: "Prepare the Notification Tag Labels 🏷️"
+      - name: "Record the published tags"
         id: notification-tags
         if: always()
         continue-on-error: true
@@ -575,7 +575,7 @@ jobs:
   # Delivery failures never change publication results or stop another destination.
   #
   notify-result:
-    name: "Read the Image Receipts 📣 (${{ matrix.image-name }}, ${{ matrix.profile }})"
+    name: "Send image result notification (${{ matrix.image-name }}, ${{ matrix.profile }})"
     if: always() && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
     needs: [notify-start, build-and-push]
     runs-on: ubuntu-latest
@@ -606,7 +606,7 @@ jobs:
       #
       # Read notification assets without retaining repository credentials.
       #
-      - name: "Unpack the Notification Wardrobe 🧰"
+      - name: "Check out notification helper"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -615,7 +615,7 @@ jobs:
       # Name only the two notification secrets and keep webhook values out of logs.
       # Guard both routes so an unset webhook cannot select the other server.
       #
-      - name: "Notify Discord: image pipeline result 📣"
+      - name: "Notify Discord: image pipeline result"
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ matrix.profile == 'image-primary' && secrets.DISCORD_WEBHOOK_URL || matrix.profile == 'image-secondary' && secrets.DISCORD_HADES_HOOK_URL || '' }}

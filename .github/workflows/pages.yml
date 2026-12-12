@@ -6,7 +6,7 @@
 # pages.yml: Build and publish Privateerr developer documentation to GitHub Pages.
 #
 
-name: "Publish the Developer Charts 📚🏴‍☠️"
+name: "Publish documentation to GitHub Pages"
 
 #
 # Pull requests validate separately. Only published stable releases build Pages.
@@ -28,7 +28,7 @@ jobs:
   #
   notify-start:
     if: github.event.release.prerelease == false
-    name: "Open the Reading Room 📣"
+    name: "Send documentation start notification"
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -36,7 +36,7 @@ jobs:
       #
       # Read only the notification helper and presentation assets.
       #
-      - name: "Fetch the Reading List 🧰"
+      - name: "Check out notification helper"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -44,7 +44,7 @@ jobs:
       #
       # Documentation notices use only the private Asteres destination.
       #
-      - name: "Notify Asteres: documentation started 📣"
+      - name: "Notify Asteres: documentation started"
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -70,7 +70,7 @@ jobs:
   #
   build:
     if: github.event.release.prerelease == false
-    name: "Draw the Developer Charts 🗺️"
+    name: "Build the stable documentation"
     runs-on: ubuntu-latest
     outputs:
       release-tag: ${{ steps.release.outputs.tag }}
@@ -80,7 +80,7 @@ jobs:
       #
       # Resolve after queueing so backfilled releases cannot roll Pages back.
       #
-      - name: "Resolve the latest stable release 🔖"
+      - name: "Resolve the latest stable release"
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,14 +97,14 @@ jobs:
       #
       # Check out the stable tag with full history for validation and credits.
       #
-      - name: "Grab the Source Charts 📖"
+      - name: "Check out the stable release"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
 
-      - name: "Verify the annotated stable tag 🔖"
+      - name: "Verify the annotated stable tag"
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: .github/scripts/validate-release-tag.sh --release-tag "$RELEASE_TAG" --release-sha "$(git rev-parse HEAD)"
@@ -112,7 +112,7 @@ jobs:
       #
       # Wait for the exact image and verify the source revision on every platform.
       #
-      - name: "Wait for the matching GHCR image 🛟"
+      - name: "Wait for the matching GHCR image"
         timeout-minutes: 26
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
@@ -138,25 +138,25 @@ jobs:
       #
       # Install only exact, hash-verified documentation dependencies.
       #
-      - name: "Load the Documentation Tools 🧰"
+      - name: "Install documentation dependencies"
         run: make docs-install
 
       #
       # Prepare GitHub Pages metadata before rendering and packaging the site.
       #
-      - name: "Configure the Pages Harbor ⚓"
+      - name: "Configure GitHub Pages"
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6
 
       #
       # Render the full strict documentation site from its checked-in sources.
       #
-      - name: "Render Every Developer Chart 🔎"
+      - name: "Build the stable documentation"
         run: make docs
 
       #
       # Package the rendered site as the immutable Pages deployment artifact.
       #
-      - name: "Crate the Static Site 📦"
+      - name: "Upload the Pages artifact"
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5
         with:
           path: site
@@ -165,12 +165,14 @@ jobs:
   # Deploy only the artifact created by the read-only build job.
   #
   deploy:
-    name: "Raise the Developer Pages Flag 🚩"
+    name: "Deploy GitHub Pages"
     needs: build
     runs-on: ubuntu-latest
     outputs:
       page-url: ${{ steps.deployment.outputs.page_url }}
+      publish-result: ${{ steps.deployment.outcome }}
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -181,7 +183,7 @@ jobs:
       #
       # A newer stable release may have arrived while the artifact was building.
       #
-      - name: "Recheck the latest stable release 🔖"
+      - name: "Recheck the latest stable release"
         id: latest
         env:
           GH_TOKEN: ${{ github.token }}
@@ -198,7 +200,7 @@ jobs:
       #
       # Deploy the previously built artifact and expose its final public URL.
       #
-      - name: "Publish the Developer Charts 🚀"
+      - name: "Deploy GitHub Pages"
         if: steps.latest.outputs.publish == 'true'
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5
@@ -208,7 +210,7 @@ jobs:
   # skipped deployments still reach the optional primary Discord destination.
   #
   notify:
-    name: "Report from the Chart Room 🦜"
+    name: "Send documentation result notification"
     if: always() && needs.build.result != 'skipped'
     needs:
       - notify-start
@@ -222,7 +224,7 @@ jobs:
       #
       # Check out only the helper needed to report the independent job results.
       #
-      - name: "Grab the Notification Helper 🧰"
+      - name: "Check out notification helper"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -230,16 +232,16 @@ jobs:
       #
       # Report build and deployment outcomes to the optional Discord destination.
       #
-      - name: "Notify Asteres: documentation verdict 📣"
+      - name: "Notify Asteres: documentation verdict"
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DOCS_BUILD_STATUS: ${{ needs.build.result }}
-          DOCS_DEPLOY_STATUS: ${{ needs.deploy.result }}
+          DOCS_DEPLOY_STATUS: ${{ needs.deploy.outputs.publish-result || needs.deploy.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SITE_URL: ${{ needs.deploy.outputs.page-url }}
           REPOSITORY: ${{ github.repository }}
-          REF_NAME: ${{ github.ref_name }}
+          REF_NAME: ${{ needs.build.outputs.release-tag || github.ref_name }}
           WORKFLOW_NAME: ${{ github.workflow }}
           ACTOR: ${{ github.actor }}
         run: |

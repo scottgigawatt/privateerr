@@ -6,7 +6,7 @@
 # codeql-actions.yml: Analyze Privateerr's GitHub Actions and Python source.
 #
 
-name: "Interrogate the Code Rigging 🔎🏴‍☠️"
+name: "Analyze code with CodeQL"
 
 #
 # Inspect every change entering main, every resulting main commit, and any
@@ -30,6 +30,7 @@ jobs:
   # publish Actions and Python findings to code scanning.
   #
   codeql-actions:
+    # The main ruleset uses this exact check name.
     name: ${{ matrix.language == 'actions' && 'Sniff the Workflow Bilge 🔍' || 'Sniff the Python Bilge 🐍' }}
     strategy:
       matrix:
@@ -45,7 +46,7 @@ jobs:
       # Check out without retaining credentials before CodeQL inspects the
       # repository's workflows and Python source.
       #
-      - name: "Grab the Treasure Map 🗺️"
+      - name: "Check out source"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -53,7 +54,7 @@ jobs:
       #
       # Initialize a separate CodeQL database for each supported source language.
       #
-      - name: "Wake the CodeQL Kraken 🐙"
+      - name: "Initialize CodeQL"
         uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4
         with:
           languages: ${{ matrix.language }}
@@ -61,7 +62,7 @@ jobs:
       #
       # Analyze each language and keep its findings in a dedicated category.
       #
-      - name: "Read the Cursed Scrolls 📜"
+      - name: "Run CodeQL analysis"
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4
         with:
           category: "/language:${{ matrix.language }}"

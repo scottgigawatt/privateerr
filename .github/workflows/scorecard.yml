@@ -6,7 +6,7 @@
 # scorecard.yml: Measure and publish Privateerr's supply-chain security posture.
 #
 
-name: "Inspect the Crow's Nest 🦜"
+name: "Run OpenSSF Scorecard"
 
 #
 # Re-evaluate repository policy, workflow, and build-input changes plus the
@@ -41,7 +41,7 @@ jobs:
   # code scanning with only the identity and security permissions required.
   #
   scorecard:
-    name: "Count the Supply Chain Doubloons 💰"
+    name: "Run supply chain assessment"
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,7 +53,7 @@ jobs:
       # Keep credentials out of the checkout before the third-party
       # Scorecard action examines repository history and configuration.
       #
-      - name: "Grab the Treasure Map 🗺️"
+      - name: "Check out source"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -62,7 +62,7 @@ jobs:
       # Produce SARIF for local workflow use and publish the aggregate
       # Scorecard result through OpenSSF's supported reporting channel.
       #
-      - name: "Spy the Riggin' for Weak Planks 🔭"
+      - name: "Run OpenSSF Scorecard"
         uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5  # v2.6.0
         with:
           results_file: scorecard-results.sarif
@@ -73,7 +73,7 @@ jobs:
       # Upload the generated report so repository-level findings appear
       # beside Privateerr's other GitHub code-scanning alerts.
       #
-      - name: "Hoist the Scorecard Scroll 📜"
+      - name: "Upload Scorecard results"
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3  # v4
         with:
           sarif_file: scorecard-results.sarif
