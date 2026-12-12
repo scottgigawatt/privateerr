@@ -16,12 +16,12 @@ services:
   #
   privateerr:
     # Docker image build and container information
-    image: privateerr:local  # Keep local builds separate from published images
-    pull_policy: build       # Build this checkout instead of pulling the image
-    build:                   # Define build context and arguments
-      context: docker         # Directory containing the Dockerfile
-      dockerfile: Dockerfile  # Dockerfile used for building the image
-      args:                   # Arguments passed to the Dockerfile build stage
+    image: privateerr:local                          # Keep local builds separate from published images
+    pull_policy: build                               # Build this checkout instead of pulling the image
+    build:                                           # Define build context and arguments
+      context: docker                                # Directory containing the Dockerfile
+      dockerfile: Dockerfile                         # Dockerfile used for building the image
+      args:                                          # Arguments passed to the Dockerfile build stage
         ALPINE_TAG: ${ALPINE_TAG}                    # Base Alpine image version
         PIA_BIN_HOME: ${PIA_BIN_HOME}                # Directory where PIA scripts will reside
         PRIVATEERR_BIN_HOME: ${PRIVATEERR_BIN_HOME}  # Directory where helper scripts will reside

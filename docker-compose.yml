@@ -23,10 +23,10 @@ x-disable-watchtower-updates: &disable-watchtower-updates  # Disable unattended 
 # Shared healthcheck timing settings.
 #
 x-default-healthcheck-settings: &default-healthcheck-settings  # YAML anchor for healthcheck settings
-  interval: ${DEFAULT_HEALTHCHECK_INTERVAL}          # Run the check at this interval
-  timeout: ${DEFAULT_HEALTHCHECK_TIMEOUT}            # Fail if it exceeds this duration
-  start_period: ${DEFAULT_HEALTHCHECK_START_PERIOD}  # Grace period before checks start
-  retries: ${DEFAULT_HEALTHCHECK_RETRIES}            # Mark as unhealthy after failures
+  interval: ${DEFAULT_HEALTHCHECK_INTERVAL}                    # Run the check at this interval
+  timeout: ${DEFAULT_HEALTHCHECK_TIMEOUT}                      # Fail if it exceeds this duration
+  start_period: ${DEFAULT_HEALTHCHECK_START_PERIOD}            # Grace period before checks start
+  retries: ${DEFAULT_HEALTHCHECK_RETRIES}                      # Mark as unhealthy after failures
 
 #
 # Define the project name for this stack.
