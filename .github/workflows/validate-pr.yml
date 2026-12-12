@@ -6,7 +6,7 @@
 # validate-pr.yml: Validate Privateerr, Buccaneerr, and their Compose stack.
 #
 
-name: "Inspect the Boarding Pass 🧪🏴‍☠️"
+name: "Validate pull requests"
 
 #
 # Run the complete validation voyage for every pull request targeting main. The
@@ -28,6 +28,7 @@ jobs:
   # policy, and repository linting without granting write access.
   #
   validate-pr:
+    # The main ruleset uses this exact check name.
     name: "Validate the Boarding Pass 🧪"
     runs-on: ubuntu-latest
     permissions:
@@ -43,7 +44,7 @@ jobs:
       # Check out the project and its upstream PIA submodule without
       # retaining credentials, then prepare cross-architecture builders.
       #
-      - name: "Grab the Treasure Map 🗺️"
+      - name: "Check out source"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           submodules: recursive
@@ -52,20 +53,20 @@ jobs:
       #
       # Set up QEMU for cross-architecture builds and tests.
       #
-      - name: "Summon Cross-Arch Cannons 🧨"
+      - name: "Set up cross-platform emulation"
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4
 
       #
       # Set up Buildx for cross-architecture builds and tests.
       #
-      - name: "Sharpen the Build Axe 🪓"
+      - name: "Set up Docker Buildx"
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
 
       #
       # Seed static Compose defaults from the checked-in example, then expose
       # dynamic image metadata through GitHub's runner environment.
       #
-      - name: "Load the Example Cargo 📦"
+      - name: "Load the public example settings"
         run: |
           created=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
           cp example.env .env
@@ -79,7 +80,7 @@ jobs:
       # Validate Privateerr's policy scripts, isolated helpers, and rendered
       # Compose configuration through the contributor-facing Make targets.
       #
-      - name: "Read the Compose Charts 🔎"
+      - name: "Validate the Compose configuration"
         run: |
           make test
           make config >/dev/null
@@ -88,14 +89,14 @@ jobs:
       # Finish with all repository formatting, secret, workflow, YAML, and
       # shell checks so generated artifacts cannot hide basic quality drift.
       #
-      - name: "Scrub the Deck with Pre-Commit 🧽"
+      - name: "Run pre-commit checks"
         run: make test-precommit
 
       #
       # Alias the local Privateerr build under this repository's name for checks.
       # Buccaneerr retains its companion image name.
       #
-      - name: "Hammer the Docker Hulls ⚒️"
+      - name: "Build local container images"
         run: |
           make build
           make build-test-image
@@ -106,14 +107,14 @@ jobs:
       # Prove every supported target architecture builds before enforcing
       # the repository's HIGH and CRITICAL vulnerability threshold.
       #
-      - name: "Test the Three-Deck Hull Plans 🛠️"
+      - name: "Validate the supported image architectures"
         run: make build-platforms
 
       #
       # Reject fixed HIGH or CRITICAL vulnerabilities in either image while
       # keeping findings for unfixed upstream packages informational.
       #
-      - name: "Inspect Privateerr for Bilge Rot 🔍"
+      - name: "Scan Privateerr for vulnerabilities"
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.PRIVATEERR_LOCAL_IMAGE_REF }}
@@ -126,7 +127,7 @@ jobs:
       #
       # Apply the same fixed-vulnerability policy to the Buccaneerr test image.
       #
-      - name: "Inspect Buccaneerr for Bilge Rot 🔍"
+      - name: "Scan Buccaneerr for vulnerabilities"
         env:
           TRIVY_SHOW_SUPPRESSED: "true"
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
@@ -145,6 +146,7 @@ jobs:
   # Build the same strict developer site as Pages without deployment permissions.
   #
   validate-docs:
+    # The main ruleset uses this exact check name.
     name: "Inspect the Developer Charts 📚"
     runs-on: ubuntu-latest
     permissions:
@@ -154,7 +156,7 @@ jobs:
       #
       # Page credits and revision dates require complete Git history.
       #
-      - name: "Grab the Source Charts 📖"
+      - name: "Check out the stable release"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
@@ -163,11 +165,11 @@ jobs:
       #
       # Keep exact, hash-verified documentation dependencies inside Buccaneerr.
       #
-      - name: "Load the Documentation Tools 🧰"
+      - name: "Install documentation dependencies"
         run: make docs-install
 
       #
       # Reject broken navigation, unresolved references, and documentation warnings.
       #
-      - name: "Render Every Developer Chart 🔎"
+      - name: "Build the documentation"
         run: make docs

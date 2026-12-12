@@ -55,7 +55,7 @@ Privateerr packages the unmodified [Private Internet Access (PIA) manual connect
 <p align="center">
   <img src="https://img.shields.io/badge/VPN-PIA%20%26%20WireGuard-116DB4?style=flat&amp;logo=wireguard&amp;logoColor=white&amp;color=6A3AB4&amp;labelColor=6A3AB4" alt="VPN: PIA and WireGuard" />
   <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/build-and-push.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/build-and-push.yml?branch=main&amp;label=Image%20build&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=7C3BB3&amp;labelColor=7C3BB3" alt="Privateerr build status on main" /></a>
-  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/pages.yml?label=Docs%20deploy&amp;branch=main&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=8D34AC&amp;labelColor=8D34AC" alt="Documentation deployment status on main" /></a>
+  <a href="https://github.com/scottgigawatt/privateerr/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/scottgigawatt/privateerr/pages.yml?label=Docs%20deploy&amp;event=release&amp;style=flat&amp;logo=githubactions&amp;logoColor=white&amp;color=8D34AC&amp;labelColor=8D34AC" alt="Latest release-triggered documentation workflow status" /></a>
   <a href="https://github.com/scottgigawatt/privateerr/pkgs/container/privateerr"><img src="https://img.shields.io/badge/Platforms-amd64%20%7C%20arm64%20%7C%20arm%2Fv7-A32BA3?style=flat&amp;logo=docker&amp;logoColor=white&amp;color=9D2DA5&amp;labelColor=9D2DA5" alt="Privateerr images for amd64, arm64, and arm/v7" /></a>
 </p>
 

@@ -22,17 +22,17 @@ services:
   #
   buccaneerr:
     # Docker image build and container information
-    image: buccaneerr:local                                               # Keep local validation builds separate from published images
-    pull_policy: build                                                    # Build this checkout instead of pulling the image
-    build:                                                                # Define build context and Dockerfile
-      context: .                                                          # Restricted root context includes test sources and docs dependencies
-      dockerfile: test/Dockerfile                                         # Dockerfile used for validation tools
-      args:                                                               # Arguments passed to the Buccaneerr image
-        ALPINE_TAG: ${ALPINE_TAG}                                         # Base Alpine image version
-        BUCCANEERR_BIN_HOME: ${BUCCANEERR_BIN_HOME}                       # Directory where Buccaneerr scripts will reside
-        IMAGE_CREATED: ${IMAGE_CREATED}                                   # OCI image creation timestamp
-        IMAGE_REVISION: ${IMAGE_REVISION}                                 # OCI image source revision
-        IMAGE_VERSION: ${BUCCANEERR_TAG}                                  # OCI image version
+    image: buccaneerr:local  # Keep local validation builds separate from published images
+    pull_policy: build       # Build this checkout instead of pulling the image
+    build:                   # Define build context and Dockerfile
+      context: .                   # Restricted root context includes test sources and docs dependencies
+      dockerfile: test/Dockerfile  # Dockerfile used for validation tools
+      args:                        # Arguments passed to the Buccaneerr image
+        ALPINE_TAG: ${ALPINE_TAG}                    # Base Alpine image version
+        BUCCANEERR_BIN_HOME: ${BUCCANEERR_BIN_HOME}  # Directory where Buccaneerr scripts will reside
+        IMAGE_CREATED: ${IMAGE_CREATED}              # OCI image creation timestamp
+        IMAGE_REVISION: ${IMAGE_REVISION}            # OCI image source revision
+        IMAGE_VERSION: ${BUCCANEERR_TAG}             # OCI image version
     container_name: ${COMPOSE_PROJECT_NAME}-buccaneerr-${BUCCANEERR_TAG}  # Buccaneerr container name
     restart: "no"                                                         # Buccaneerr exits with pass/fail status
     network_mode: service:gluetun                                         # Test from inside Gluetun's network namespace
