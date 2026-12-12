@@ -156,7 +156,7 @@ jobs:
       #
       # Page credits and revision dates require complete Git history.
       #
-      - name: "Check out the stable release"
+      - name: "Check out source for documentation"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
