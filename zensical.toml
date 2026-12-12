@@ -10,7 +10,7 @@
 # Set the public identity and preserve existing routes and source links.
 #
 [project]
-site_name = "Privateerr Documentation"
+site_name = "Privateerr"
 site_description = "Run Privateerr with Gluetun and qBittorrent, maintain your VPN stack, and explore developer guides."
 site_url = "https://scottgigawatt.github.io/privateerr/"
 copyright = "Copyright &copy; 2025-2026 Scott Gigawatt"
@@ -98,7 +98,7 @@ features = [
 # Use bundled icons for the header and page actions.
 #
 [project.theme.icon]
-logo = "material/ship-wheel"
+logo = "material/shield-lock"
 repo = "fontawesome/brands/github"
 edit = "material/pencil"
 view = "material/eye"
@@ -152,7 +152,7 @@ name = "Privateerr releases on GitHub"
 # Keep tab and sidebar icons independent of child pages.
 #
 [project.extra.nav_icons]
-"Start here" = "material/ship-wheel"
+"Start here" = "material/shield-lock"
 "Operate" = "material/cog-outline"
 "Develop" = "material/compass-outline"
 "Python reference" = "material/language-python"
