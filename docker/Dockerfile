@@ -85,7 +85,7 @@ COPY privateerr-date.sh             /usr/local/bin/date
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
         bash \
-        'busybox>=1.37.0-r32' \
+        'busybox>=1.38.0-r13' \
         ca-certificates \
         curl \
         'libcrypto3>=3.5.10-r0' \
