@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# .trivyignore.yaml: Temporarily exclude one absent-package Compose finding.
+# .trivyignore.yaml: Scope temporary Compose scan exceptions.
 #
 # Review scope, artifact proof, owner, and removal conditions in the dated audit.
 # Expiry is 2027-01-04 at 00:00 UTC; do not extend without a new review.
@@ -19,3 +19,51 @@ vulnerabilities:
       and ARMv7. This exception applies only to the exact binary path above.
       Reviewed on December 9, 2026. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
       Evidence and removal: docs/container-scan-review.md#december-3-2026-temporary-compose-exception.
+  - id: CVE-2026-97044
+    paths:
+      - usr/local/lib/docker/cli-plugins/docker-compose
+    expired_at: 2027-01-04
+    statement: >-
+      Owner: scottgigawatt. Temporary residual risk for the test-only Compose binary.
+      Affected code may be present. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
+      Evidence and removal: docs/container-scan-review.md#december-20-2026-residual-compose-risk.
+  - id: CVE-2026-97047
+    paths:
+      - usr/local/lib/docker/cli-plugins/docker-compose
+    expired_at: 2027-01-04
+    statement: >-
+      Owner: scottgigawatt. Temporary residual risk for the test-only Compose binary.
+      Affected code may be present. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
+      Evidence and removal: docs/container-scan-review.md#december-20-2026-residual-compose-risk.
+  - id: CVE-2026-97048
+    paths:
+      - usr/local/lib/docker/cli-plugins/docker-compose
+    expired_at: 2027-01-04
+    statement: >-
+      Owner: scottgigawatt. Temporary residual risk for the test-only Compose binary.
+      Affected code may be present. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
+      Evidence and removal: docs/container-scan-review.md#december-20-2026-residual-compose-risk.
+  - id: CVE-2026-97049
+    paths:
+      - usr/local/lib/docker/cli-plugins/docker-compose
+    expired_at: 2027-01-04
+    statement: >-
+      Owner: scottgigawatt. Temporary residual risk for the test-only Compose binary.
+      Affected code may be present. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
+      Evidence and removal: docs/container-scan-review.md#december-20-2026-residual-compose-risk.
+  - id: CVE-2026-97050
+    paths:
+      - usr/local/lib/docker/cli-plugins/docker-compose
+    expired_at: 2027-01-04
+    statement: >-
+      Owner: scottgigawatt. Temporary residual risk for the test-only Compose binary.
+      Affected code may be present. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
+      Evidence and removal: docs/container-scan-review.md#december-20-2026-residual-compose-risk.
+  - id: CVE-2026-97053
+    paths:
+      - usr/local/lib/docker/cli-plugins/docker-compose
+    expired_at: 2027-01-04
+    statement: >-
+      Owner: scottgigawatt. Temporary residual risk for the test-only Compose binary.
+      Affected code may be present. Reviewed donor: docker/compose-bin:v5.8.1@sha256:37ba7d58d1177e10aa5a1bd0053aab6b8c4e09f20f24f5f27b5684bd430164cb.
+      Evidence and removal: docs/container-scan-review.md#december-20-2026-residual-compose-risk.
