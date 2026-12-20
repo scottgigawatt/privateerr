@@ -71,4 +71,11 @@ done
 reset_fixture
 printf '%s\n' '  - id: CVE-2026-97045' >> "${TEST_ROOT}/.trivyignore.yaml"
 require_rejection 'an additional advisory'
+reset_fixture
+sed '/^  - id: CVE-2026-97053$/,$d' "${REPOSITORY_ROOT}/.trivyignore.yaml" > "${TEST_ROOT}/.trivyignore.yaml"
+require_rejection 'a missing advisory'
+sed 's/CVE-2026-97053/CVE-2026-97050/' "${REPOSITORY_ROOT}/.trivyignore.yaml" > "${TEST_ROOT}/.trivyignore.yaml"
+require_rejection 'a duplicate reviewed advisory'
+sed 's/Affected code may be present\./Affected code is absent./' "${REPOSITORY_ROOT}/.trivyignore.yaml" > "${TEST_ROOT}/.trivyignore.yaml"
+require_rejection 'a changed residual-risk rationale'
 printf '%s\n' 'Compose exception rejection fixtures passed.'
