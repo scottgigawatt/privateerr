@@ -83,7 +83,7 @@ COPY --from=compose /docker-compose /usr/local/lib/docker/cli-plugins/docker-com
 # Refresh the patched Python interpreter and validation tools from stable Alpine.
 # BusyBox supplies portable AWK and core utilities; Python checker versions are
 # locked separately so linting and documentation use the same current Ruff release.
-# Require the reviewed BusyBox and OpenSSL security updates in cached and fresh image builds.
+# Require the reviewed BusyBox, OpenSSL, and SQLite security updates in cached and fresh image builds.
 #
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
@@ -99,7 +99,8 @@ RUN apk upgrade --no-cache && \
         jq \
         iptables \
         nodejs \
-        python3
+        python3 \
+        'sqlite-libs>=3.54.1-r1'
 
 #
 # Copy the Python tool dependency lock for hash-verified installation.
