@@ -80,7 +80,7 @@ COPY privateerr-date.sh             /usr/local/bin/date
 #
 # Refresh the pinned base from its stable repositories, then install the runtime.
 # Stable Alpine supplies the patched Python interpreter, runtime libraries, and PIA tools.
-# Require the reviewed BusyBox and OpenSSL security updates even when the base image is unchanged.
+# Require the reviewed BusyBox, OpenSSL, and SQLite security updates even when the base image is unchanged.
 #
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
@@ -93,6 +93,7 @@ RUN apk upgrade --no-cache && \
         jq \
         openresolv \
         python3 \
+        'sqlite-libs>=3.54.1-r1' \
         wireguard-tools && \
     chmod +x \
         /usr/local/bin/privateerr-healthcheck \
