@@ -88,7 +88,7 @@ COPY --from=compose /docker-compose /usr/local/lib/docker/cli-plugins/docker-com
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
         bash \
-        'busybox>=1.37.0-r32' \
+        'busybox>=1.38.0-r13' \
         ca-certificates \
         curl \
         'libcrypto3>=3.5.10-r0' \
