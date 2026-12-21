@@ -181,7 +181,7 @@ You need an active PIA subscription, Git, Docker with Compose, and `openssl` to 
     </table>
     <!-- markdownlint-enable MD033 -->
 
-    Keep `PIA_VPN_PROTOCOL=wireguard`, `PIA_CONNECT=false`, `PRIVATEERR_KEEPALIVE=true`, and `PRIVATEERR_AUTO_RECOVER=true`. The example selects a region that supports port forwarding. The Privateerr container and the Gluetun VPN container must mount the same host configuration directory, `config/gluetun/`. Keep their default directory settings for this first launch.
+    Keep `PIA_VPN_PROTOCOL=wireguard`, `PIA_CONNECT=false`, `PIA_PF=true`, `PRIVATEERR_KEEPALIVE=true`, `PRIVATEERR_AUTO_RECOVER=true`, and `QBITTORRENT_PORT_SYNC=true`. The example selects a region that supports port forwarding. The Privateerr container and the Gluetun VPN container must mount the same host configuration directory, `config/gluetun/`. Keep their default directory settings for this first launch.
 
 4. Check the Compose settings without printing credentials. Success produces no output:
 
