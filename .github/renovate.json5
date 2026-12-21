@@ -208,6 +208,15 @@
         },
 
         //
+        // Review the exact Gluetun digest separately before Plundarr adopts it.
+        //
+        {
+            "matchPackageNames": ["qmcgaw/gluetun"],
+            "groupName": "Gluetun recovery image",
+            "automerge": false
+        },
+
+        //
         // Keep the upstream PIA scripts in the same weekly production batch.
         //
         {

@@ -159,6 +159,7 @@
         "portforward",
         "Privateerr",
         "PRIVKEY",
+        "PUBLICIP",
         "PUID",
         "pycache",
         "pygments",
