@@ -8,7 +8,9 @@ Use this guide after the [quickstart](https://github.com/scottgigawatt/privateer
 
 `docker compose down` stops the selected stack and removes its containers and network while keeping volumes, images, and bind-mounted configuration.
 
-Before updating, back up `.env` and configuration as described below and check the image's [release notes](https://github.com/scottgigawatt/privateerr/releases), then repeat the quickstart's pull and startup commands for all three services together. This can interrupt traffic. Pulling an image alone does not update a running container.
+Before updating, [back up your configuration](#back-up-configuration) and `.env`, then read the [release notes](https://github.com/scottgigawatt/privateerr/releases). Updates can interrupt traffic. For a stack update, repeat the quickstart’s pull and startup commands for all three services together. Pulling alone leaves running containers unchanged.
+
+To update only the Gluetun image, [check the digest in your deployment](automatic-recovery.md#check-the-gluetun-image). Pulling images keeps the digest specified in `.env`.
 
 The Privateerr container installs its Gluetun startup wrapper and qBittorrent forwarding hook into the shared `config/gluetun/scripts/` directory at startup. The two managed filenames are replaced; keep custom scripts under other names. The Privateerr container and Gluetun VPN container must mount the complete shared directory. UID 0 needs write and traverse access to it.
 

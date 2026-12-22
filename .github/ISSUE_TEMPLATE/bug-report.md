@@ -18,7 +18,7 @@ Describe the expected and actual behavior.
 
 ## Setup
 
-- Privateerr and Gluetun image tags:
+- Privateerr image tag and Gluetun image tag with digest or startup commit (the tag `latest` alone can refer to different builds):
 - Buccaneerr tag, if involved:
 - Host platform, Docker, and Compose versions:
 - Command run:

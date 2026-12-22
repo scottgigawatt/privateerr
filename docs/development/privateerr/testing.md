@@ -2,7 +2,7 @@
 
 Choose the smallest check that proves the changed behavior. The host needs Docker and Make; Buccaneerr provides the pinned tools. Image and hook preparation can download dependencies. No live VPN is needed for prose or Markdown changes. Normal deployment uses only the base Compose file; build and live-test tasks use the [explicit development overlays](../../advanced-usage.md#choose-compose-files-for-development).
 
-The deployment Gluetun default and the real API test default must use the same image tag and digest. `make test` and pre-commit reject mismatched pins. Renovate updates both references together; `make test-recovery-api` exercises the selected default against a real Gluetun container without PIA credentials. `GLUETUN_TEST_IMAGE` explicitly selects a different test image without changing the deployment default.
+The deployment Gluetun default and the real API test default must use the same image tag and digest. `make test` and pre-commit reject mismatched pins. Renovate proposes both references together for manual review. Run `make test-recovery-api` on the final digest before approving it or adopting it in Plundarr. Repeat the check if the candidate changes. `GLUETUN_TEST_IMAGE` explicitly selects a different test image without changing the deployment default.
 
 ## Run offline checks
 
@@ -45,6 +45,8 @@ make test-recovery-api
 ```
 
 The suite runs Buccaneerr with Docker socket access and starts the pinned Gluetun image and qBittorrent in uniquely named, labeled containers. Synthetic VPN files and an empty scripts directory verify image-owned script installation before readiness, authentication, connection-field updates, unrelated-setting preservation, invalid-update rejection, application port/interface synchronization, and unchanged network/container identity. It cleans up only its verified resources and does not establish a PIA tunnel.
+
+The synthetic test enables PIA forwarding with fixture credentials and a server name but no hostname. Gluetun must reach gateway discovery and report the expected failure for the unreachable peer. A panic or an earlier exit fails the test. Use the [live recovery check](#run-live-recovery-checks) to verify a real lease.
 
 Ordinary offline suites have no Docker socket. Runtime suites require a shared temporary directory visible to their driver and Docker daemon.
 

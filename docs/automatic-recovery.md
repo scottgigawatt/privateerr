@@ -64,11 +64,33 @@ Privateerr tries up to two other server addresses, even when region selection is
 
 ## Restart a healthy stack
 
-With recovery enabled, Privateerr reuses a valid saved `wg0.conf` and `privateerr.env` pair. Restarting does not select a new region or replace a healthy connection. Use the procedure below to change the current registration.
-
-The example selects Gluetun’s `latest` tag with a tested multi-platform digest through `GLUETUN_TAG`. To use the tested build in an existing deployment, copy the complete `GLUETUN_TAG` setting from `example.env` into your `.env`. If you override the pin, verify that your selected build includes the required fixes. Gluetun uses the stable container name `${COMPOSE_PROJECT_NAME}-gluetun`, independent of the selected image.
+With recovery enabled, Privateerr reuses a valid saved `wg0.conf` and `privateerr.env` pair. Restarting does not select a new region or replace a healthy connection. To change the current registration, [choose a region](#choose-a-region).
 
 The example's `restart: unless-stopped` policy restarts exited services and brings them back after a host reboot unless explicitly stopped. Docker health failures alone do not restart containers. Recreate Privateerr, Gluetun, and qBittorrent together after image updates; recreating Gluetun alone can leave qBittorrent attached to its previous network.
+
+## Check the Gluetun image
+
+If Gluetun logs `panic: hostname cannot be empty` when PIA port forwarding starts, use a build with the [custom provider hostname fix](https://github.com/passteque/gluetun/pull/3592). The digest after `latest@` selects an exact build even when you pull again. You can keep your saved WireGuard files. If you use a custom build, verify that it includes the hostname and [WireGuard shutdown fixes](#recover-a-missing-forwarded-port).
+
+[Back up your settings and configuration](advanced-usage.md#back-up-configuration) first. Recreating containers interrupts traffic. These commands assume the three-service Privateerr stack. Include any other services sharing Gluetun’s network in the recreation command.
+
+1. Compare the `qmcgaw/gluetun` tag and digest in the output with `GLUETUN_TAG` in the [current example](https://github.com/scottgigawatt/privateerr/blob/main/example.env).
+
+    ```sh
+    docker compose --env-file .env config --images gluetun
+    ```
+
+2. If the digest differs, copy only the complete `GLUETUN_TAG` line into your `.env`, replacing the existing line. Repeat the check. If the result still differs, check for a shell variable or Compose override that selects another image.
+3. Pull Gluetun. Once the pull succeeds, recreate the containers together.
+
+    ```sh
+    docker compose --env-file .env pull gluetun &&
+      docker compose --env-file .env up --detach --no-build --pull never \
+        --force-recreate privateerr gluetun qbittorrent
+    docker compose --env-file .env ps
+    ```
+
+4. Confirm that Gluetun and qBittorrent stay healthy. Look for `Set qBittorrent listen_port=` in Gluetun’s logs. If the panic persists, report the image digest and the commit from Gluetun’s startup log. The default container name is `${COMPOSE_PROJECT_NAME}-gluetun` regardless of the image tag. Keep full logs and settings private.
 
 ## Choose a region
 
@@ -112,6 +134,7 @@ The persistent file rotates at 10 MiB and keeps three backups (`.1` through `.3`
 
 | Message or symptom | Action |
 | --- | --- |
+| `panic: hostname cannot be empty` | [Check the Gluetun image](#check-the-gluetun-image) before changing VPN settings. |
 | Permission denied | Give UID 0 write/traverse access to the mapped host path, accounting for UID remapping. A read/write mount does not override host permissions. Do not broadly apply `chmod 777` or remove ACLs. |
 | Read-only filesystem, disk exhaustion, quota limit, or missing path | Correct the reported condition at the corresponding host mount. Permission denial alone does not establish an ACL fault. |
 | Gluetun control API `401` or `403` | Check the shared Gluetun API key and allowed routes. Privateerr keeps retrying; keep the key and full settings response private. |

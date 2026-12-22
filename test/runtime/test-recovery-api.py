@@ -58,6 +58,34 @@ def docker(
     )
 
 
+def check_forwarding_startup(gluetun: str) -> None:
+    """Require the real PIA forwarder to reach gateway discovery without a hostname."""
+
+    # A synthetic endpoint cannot answer the gateway probe. Reaching that failure
+    # proves the provider accepted the custom server name without panicking first.
+    for _ in range(60):
+        logs = docker("logs", gluetun)
+        output = logs.stdout + logs.stderr
+
+        if "panic: hostname cannot be empty" in output:
+            raise RuntimeError("Gluetun panicked on a custom PIA server without a hostname.")
+
+        running = docker("inspect", "-f", "{{.State.Running}}", gluetun).stdout.strip()
+
+        if "panic:" in output or running != "true":
+            raise RuntimeError("Gluetun failed during PIA forwarding startup.")
+
+        if "finding API IP address: API IP address not found" in output:
+            print(
+                "PASS: Gluetun reached PIA gateway discovery with only a server name.", flush=True
+            )
+            return
+
+        time.sleep(1)
+
+    raise RuntimeError("Gluetun did not reach the expected synthetic PIA gateway failure.")
+
+
 def main(env_file: Path | None = None, smoke: bool = False) -> None:
     """Verify API handoff, optionally including live PIA recovery with supplied credentials."""
 
@@ -215,8 +243,19 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
             )
             print("PASS: Privateerr installed both Gluetun scripts from its image.", flush=True)
 
-            # Keep Gluetun on the test network, with forwarding enabled only for the live test.
-            forwarding = "on" if env_file else "off"
+            # Use only fixture credentials for the unreachable peer. Skip internet
+            # discovery and fail the initial health probe quickly on loopback.
+            forwarding_env = ["VPN_PORT_FORWARDING_USERNAME", "VPN_PORT_FORWARDING_PASSWORD"]
+
+            if env_file is None:
+                forwarding_env = [
+                    "VPN_PORT_FORWARDING_USERNAME=fixture",
+                    "VPN_PORT_FORWARDING_PASSWORD=fixture",
+                    "PUBLICIP_ENABLED=off",
+                    "WIREGUARD_MTU=1280",
+                    "HEALTH_TARGET_ADDRESSES=127.0.0.1:1",
+                ]
+
             gluetun = docker(
                 "create",
                 "--name",
@@ -236,7 +275,7 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
                 "--env",
                 "VPN_TYPE=wireguard",
                 "--env",
-                f"VPN_PORT_FORWARDING={forwarding}",
+                "VPN_PORT_FORWARDING=on",
                 "--env",
                 "VERSION_INFORMATION=off",
                 "--env",
@@ -247,10 +286,7 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
                 'VPN_PORT_FORWARDING_DOWN_COMMAND=/bin/sh -c "/gluetun/scripts/qbittorrent-port-forwarding.sh down"',
                 "--env",
                 "VPN_PORT_FORWARDING_PROVIDER=private internet access",
-                "--env",
-                "VPN_PORT_FORWARDING_USERNAME",
-                "--env",
-                "VPN_PORT_FORWARDING_PASSWORD",
+                *(f"--env={setting}" for setting in forwarding_env),
                 "--env",
                 f"PRIVATEERR_AUTO_RECOVER={str(not smoke).lower()}",
                 "--env",
@@ -266,6 +302,9 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
             ).stdout.strip()
             containers.append(gluetun)
             docker("start", gluetun)
+
+            if env_file is None:
+                check_forwarding_startup(gluetun)
 
             # Run a real application in the VPN namespace, with no published host ports.
             qbittorrent = docker(
@@ -510,7 +549,7 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
                 **update["provider"]["server_selection"],
             }
             assert active["provider"]["name"] == "custom"
-            assert active["provider"]["port_forwarding"]["enabled"] is False
+            assert active["provider"]["port_forwarding"]["enabled"] is True
 
             # Settings replacement must preserve the container and the application's network namespace.
             after = json.loads(docker("inspect", gluetun).stdout)[0]
@@ -530,9 +569,7 @@ def main(env_file: Path | None = None, smoke: bool = False) -> None:
             print(
                 "PASS: unrelated settings preserved; invalid updates rejected; network namespace unchanged."
             )
-            print(
-                "PIA connectivity and port forwarding are not exercised by this credential-free test."
-            )
+            print("This synthetic test does not establish a PIA connection or obtain a port lease.")
         finally:
             # Delete only resources recorded by this run and still carrying its ownership label.
             for container in reversed(containers):
