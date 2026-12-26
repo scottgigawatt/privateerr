@@ -3,12 +3,28 @@
 
   SPDX-License-Identifier: Apache-2.0
 
-  main.html: Link each published guide to its Git history.
+  main.html: Add the animated Privateerr homepage and link guides to Git history.
 #}
 
 {% extends "base.html" %}
 
 {% block content %}
+  {% if page and page.meta.landing %}
+    <div class="landing-art" aria-hidden="true">
+      {% include "partials/cutlasses.svg" %}
+      <canvas hidden></canvas>
+    </div>
+    <div class="landing-controls" hidden>
+      <button type="button" class="landing-pause" aria-label="Pause animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button type="button" class="landing-replay" aria-label="Replay animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>
+        </svg>
+      </button>
+    </div>
+  {% endif %}
   {{ super() }}
   {% if page and page.edit_url %}
     <p class="privateerr-page-history">

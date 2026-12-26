@@ -1,17 +1,33 @@
 ---
 icon: material/shield-lock
+landing: true
+hide:
+  - navigation
+  - toc
+  - path
 ---
 
-# Privateerr documentation 🏴‍☠️
+<div class="landing-copy" markdown="1">
 
-The Privateerr container creates a PIA WireGuard configuration file and can refresh the configuration after a sustained outage. The Gluetun VPN container runs the VPN connection; qBittorrent uses that connection.
+Privateerr
+{ .landing-name }
+
+# Chart a *private course.* { #privateerr-documentation }
+
+Generate a PIA WireGuard configuration with Privateerr. Use it with Gluetun and qBittorrent or your own VPN client.
+
+[Get started](https://github.com/scottgigawatt/privateerr/blob/main/README.md#quickstart){ .landing-primary }
+[Generate WireGuard config](advanced-usage.md#generate-without-make){ .landing-secondary }
+
+</div>
+
+<div class="landing-guides" markdown="1">
 
 ## Get a working stack
 
-Clone the project, edit `.env`, and start the three published images. Finish by checking VPN health and signing in to qBittorrent. For a standalone WireGuard configuration, run Privateerr once and use the output with your VPN client.
+Privateerr can refresh the WireGuard configuration after a sustained outage. Gluetun runs the VPN connection and qBittorrent uses it.
 
-[Follow the quickstart](https://github.com/scottgigawatt/privateerr/blob/main/README.md#quickstart){ .md-button .md-button--primary }
-[Generate WireGuard config](advanced-usage.md#generate-without-make){ .md-button }
+Clone the project, edit `.env`, and start the three published images. Finish by checking VPN health and signing in to qBittorrent. For a standalone WireGuard configuration, run Privateerr once and use the output with your VPN client.
 
 ## Run and maintain
 
@@ -24,3 +40,5 @@ Clone the project, edit `.env`, and start the three published images. Finish by 
 ## Build or contribute
 
 Start with the [developer overview](development/privateerr/index.md), then use [architecture](development/privateerr/architecture.md), [testing](development/privateerr/testing.md), or the [Python reference](development/privateerr/reference/index.md) as needed. [Contributing](CONTRIBUTING.md) and [writing standards](documentation-style.md) explain project conventions.
+
+</div>

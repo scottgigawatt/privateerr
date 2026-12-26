@@ -12,6 +12,12 @@
     // Accept project names, dependencies, and intentional pirate vocabulary.
     //
     "cSpell.words": [
+        "dasharray",
+        "fract",
+        "linecap",
+        "linejoin",
+        "mediump",
+        "webglcontextlost",
         "scrollfix",
         "scrollwrap",
         "Donath",

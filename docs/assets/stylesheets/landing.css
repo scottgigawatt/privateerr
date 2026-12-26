@@ -1,0 +1,349 @@
+/*
+ * Copyright 2025-2026 Scott Gigawatt
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * landing.css: Homepage layout and animated SVG fallback.
+ */
+
+/* Keep the artwork and its color tokens local to the landing page. */
+body:has(.landing-art) {
+  --ink: #175c97;
+  --metal: #3785b4;
+  --accent: #2738a1;
+  --mist: #1e73c719;
+  --landing-border: color-mix(in srgb, var(--ink) 26%, transparent);
+  --landing-surface: var(--md-default-bg-color);
+  background-image: radial-gradient(ellipse at 73% 43%, var(--mist), transparent 50%);
+  background-attachment: fixed;
+}
+
+body[data-md-color-scheme="slate"]:has(.landing-art) {
+  --ink: #8ecfff;
+  --metal: #edf8ff;
+  --accent: #679cff;
+  --mist: #215cbb48;
+  background-color: #071328;
+}
+
+.md-main__inner:has(.landing-art) {
+  margin-top: 0;
+}
+
+.md-content__inner:has(.landing-art) {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  grid-template-rows: minmax(min(67svh, 42rem), auto) auto;
+  align-items: center;
+  position: relative;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.md-content__inner:has(.landing-art) > :where(:not(.landing-art, .landing-copy)) {
+  grid-column: 1 / -1;
+}
+
+.md-content__inner:has(.landing-art)::before,
+.md-content__inner:has(.landing-art) > .md-content__button {
+  display: none;
+}
+
+.md-content__inner:has(.landing-art) > #__skip {
+  position: absolute;
+  top: 0;
+}
+
+.md-content__inner > .landing-copy {
+  grid-area: 1 / 1 / 2 / 2;
+  z-index: 1;
+  padding: 2rem 0;
+}
+
+.md-typeset .landing-name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 600 0.66rem var(--md-code-font, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--metal);
+}
+
+.landing-name::before {
+  content: "";
+  width: 2.3rem;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.md-typeset .landing-copy h1 {
+  font-weight: 750;
+  font-size: clamp(1.8rem, 4.65vw, 3.35rem);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin: 0.9rem 0 1.1rem;
+}
+
+.md-typeset .landing-copy h1::after,
+.landing-copy .headerlink {
+  display: none;
+}
+
+.landing-copy em {
+  display: block;
+  color: var(--ink);
+  font:
+    italic 1.19em/1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+
+.landing-copy h1 + p {
+  max-width: 23rem;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  line-height: 1.6;
+  opacity: 0.86;
+  text-wrap: pretty;
+}
+
+.landing-copy p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.55rem 0 0;
+}
+
+.md-typeset .landing-copy a[class^="landing-"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--landing-border);
+  border-radius: 2rem;
+  padding: 0.56rem 1.1rem;
+  font-weight: 650;
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color);
+  background-color: var(--landing-surface);
+  text-decoration: none;
+}
+
+.md-typeset .landing-copy a.landing-primary {
+  background: var(--ink);
+  color: var(--md-default-bg-color);
+}
+
+.landing-primary::after {
+  content: "→";
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.md-typeset .landing-copy a[class^="landing-"]:hover {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.landing-guides {
+  border-top: 1px solid var(--landing-border);
+  margin-top: 1.5rem;
+  padding: 0 0 1rem;
+}
+
+.landing-guides > p {
+  max-width: 43rem;
+}
+
+/* Both renderers share a fixed drawing area to avoid shifting the controls. */
+.md-content__inner > .landing-art {
+  grid-area: 1 / 2 / 2 / 3;
+  position: relative;
+  color: var(--ink);
+  width: min(108%, max(24rem, 121svh - 10.5rem));
+  justify-self: center;
+  aspect-ratio: 800 / 660;
+  pointer-events: none;
+}
+
+.landing-art > svg,
+.landing-art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landing-art .backdrop {
+  color: var(--accent);
+  opacity: 0.33;
+}
+
+.landing-art .stars {
+  color: var(--metal);
+}
+
+.landing-art .traces {
+  stroke-width: 2.6;
+  --delay: 0s;
+}
+
+[data-md-color-scheme="slate"] .landing-art .traces {
+  filter: drop-shadow(0 0 5px var(--mist));
+}
+
+.landing-art .fine {
+  opacity: 0.68;
+  stroke-width: 1.3;
+}
+
+.landing-art .trail {
+  stroke-width: 1.4;
+  opacity: 0.48;
+}
+
+.landing-art .metal {
+  color: var(--metal);
+  --tone: 1;
+}
+
+.landing-art .accent {
+  color: var(--accent);
+  --tone: 2;
+}
+
+.landing-art .detail {
+  --delay: 0.8s;
+}
+
+.landing-art .trim {
+  --delay: 1.55s;
+}
+
+.landing-art .finish {
+  --delay: 2.45s;
+}
+
+.landing-art:has(canvas:not([hidden])) .traces {
+  opacity: 0;
+}
+
+/* Show the finished artwork by default, including when scripts are disabled. */
+.landing-art.drawing .traces path {
+  stroke-dasharray: 1;
+  animation: trace-lines 1.75s ease-in-out var(--delay) both;
+}
+
+.landing-art.drawing.paused .traces path {
+  animation-play-state: paused;
+}
+
+@keyframes trace-lines {
+  from {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  60% {
+    fill-opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Keep playback available above the first guide. */
+.md-content__inner > .landing-controls:not([hidden]) {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.landing-controls > button {
+  display: inline-flex;
+  border: 1px solid var(--landing-border);
+  background: var(--landing-surface);
+  border-radius: 2rem;
+  padding: 0.16rem;
+}
+
+.landing-controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 2rem;
+  cursor: pointer;
+  min-height: 2rem;
+  min-width: 2rem;
+  font: 600 0.72rem var(--md-text-font, system-ui);
+}
+
+.landing-controls svg {
+  width: 0.92rem;
+  height: 0.92rem;
+}
+
+.landing-pause svg {
+  fill: currentColor;
+}
+
+.landing-controls button:hover {
+  color: var(--ink);
+}
+
+@media (width < 800px) {
+  .md-content__inner:has(.landing-art) {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+  }
+
+  .md-content__inner > .landing-copy {
+    padding: 1rem 0 0;
+    text-align: center;
+  }
+
+  .md-typeset .landing-name,
+  .landing-copy p:last-child {
+    justify-content: center;
+    margin: 0.7rem 0;
+  }
+
+  .landing-name::before {
+    display: none;
+  }
+
+  .md-typeset .landing-copy h1 {
+    font-size: clamp(1.6rem, 8.65vw, 2.6rem);
+    margin: 0.5rem 0;
+  }
+
+  .landing-copy h1 + p {
+    margin: 0.75rem auto;
+    font-size: 0.8rem;
+  }
+
+  .md-typeset .landing-copy a[class^="landing-"] {
+    font-size: 0.7rem;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .md-content__inner > .landing-art {
+    grid-area: 2 / 1;
+    margin: 0 auto;
+    width: min(100%, 27rem);
+  }
+
+  .md-content__inner > .landing-controls:not([hidden]) {
+    grid-row: 3;
+    margin-top: 0.45rem;
+  }
+}
+
+@media (width < 360px) {
+  .md-content__inner > .landing-copy {
+    padding-top: 0;
+  }
+
+  .md-typeset .landing-name {
+    display: none;
+  }
+}

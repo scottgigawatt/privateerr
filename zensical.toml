@@ -17,8 +17,8 @@ copyright = "Copyright &copy; 2025-2026 Scott Gigawatt"
 repo_name = "scottgigawatt/privateerr"
 repo_url = "https://github.com/scottgigawatt/privateerr"
 edit_uri = "edit/main/docs/"
-extra_css = ["assets/stylesheets/extra.css"]
-extra_javascript = ["assets/js/sort-tables.js"]
+extra_css = ["assets/stylesheets/extra.css", "assets/stylesheets/landing.css"]
+extra_javascript = ["assets/js/sort-tables.js", "assets/js/landing.js"]
 site_dir = "site"
 
 # Keep guide and API routes in their established order.
@@ -252,4 +252,5 @@ signature_crossrefs = true
 # Preview selected linked headings without leaving the current guide.
 #
 [[project.markdown_extensions."zensical.extensions.preview".configurations]]
+sources.exclude = ["index.md"]
 targets.include = ["automatic-recovery.md", "advanced-usage.md"]
