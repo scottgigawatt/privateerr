@@ -325,6 +325,9 @@
     };
   }
 
+  // Keep bookmarks to the guide sections that previously appeared below the artwork.
+  const guideAnchors = ["#get-a-working-stack", "#run-and-maintain", "#build-or-contribute"];
+
   //
   // Zensical replaces the article during instant navigation. Release the old
   // canvas and observers even when navigating away without a full page load.
@@ -332,6 +335,11 @@
   let active, teardown;
   document$.subscribe(() => {
     const art = document.querySelector(".landing-art");
+    if (art && guideAnchors.includes(location.hash)) {
+      location.replace(new URL(`start-here/${location.hash}`, location.href));
+      return;
+    }
+
     if (art === active) return;
     teardown?.();
     active = art;

@@ -23,8 +23,9 @@ site_dir = "site"
 
 # Keep guide and API routes in their established order.
 nav = [
+  { "Home" = "index.md" },
   { "Start here" = [
-    { "Overview" = "index.md" },
+    { "Overview" = "start-here.md" },
     { "Quickstart" = "https://github.com/scottgigawatt/privateerr/blob/main/README.md#quickstart" },
   ] },
   { "Operate" = [
@@ -152,6 +153,7 @@ name = "Privateerr releases on GitHub"
 # Keep tab and sidebar icons independent of child pages.
 #
 [project.extra.nav_icons]
+"Home" = "material/home"
 "Start here" = "material/shield-lock"
 "Operate" = "material/cog-outline"
 "Develop" = "material/compass-outline"
@@ -176,7 +178,7 @@ enable_creation_date = true
 # Export every public documentation page so copied guides keep working links.
 #
 [project.plugins.llmstxt.sections]
-Guides = ["index.md", "advanced-usage.md", "automatic-recovery.md"]
+Guides = ["index.md", "start-here.md", "advanced-usage.md", "automatic-recovery.md"]
 Development = ["development/**/*.md", "project-guides/*.md"]
 "Project information" = [
   "SECURITY.md",

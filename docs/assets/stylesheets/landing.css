@@ -30,22 +30,23 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
   margin-top: 0;
 }
 
+.md-content:has(.landing-art) {
+  display: flex;
+  flex-direction: column;
+}
+
 .md-content__inner:has(.landing-art) {
+  flex: 1;
   display: grid;
   grid-template-columns: 45% 55%;
-  grid-template-rows: minmax(min(67svh, 42rem), auto) auto;
+  grid-template-rows: 1fr auto;
   align-items: center;
   position: relative;
-  margin-top: 0;
-  padding-top: 0;
+  margin-block: 0;
+  padding-block: 0 1.5rem;
 }
 
-.md-content__inner:has(.landing-art) > :where(:not(.landing-art, .landing-copy)) {
-  grid-column: 1 / -1;
-}
-
-.md-content__inner:has(.landing-art)::before,
-.md-content__inner:has(.landing-art) > .md-content__button {
+.md-content__inner:has(.landing-art)::before {
   display: none;
 }
 
@@ -141,16 +142,6 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
 
 .md-typeset .landing-copy a[class^="landing-"]:hover {
   box-shadow: 0 0 0 2px var(--ink);
-}
-
-.landing-guides {
-  border-top: 1px solid var(--landing-border);
-  margin-top: 1.5rem;
-  padding: 0 0 1rem;
-}
-
-.landing-guides > p {
-  max-width: 43rem;
 }
 
 /* Both renderers share a fixed drawing area to avoid shifting the controls. */
@@ -249,8 +240,9 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
   }
 }
 
-/* Keep playback available above the first guide. */
+/* Keep playback available below the artwork. */
 .md-content__inner > .landing-controls:not([hidden]) {
+  grid-column: 1 / -1;
   grid-row: 2;
   display: flex;
   align-items: center;
