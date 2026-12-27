@@ -43,7 +43,7 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
   align-items: center;
   position: relative;
   margin-block: 0;
-  padding-block: 0 1.5rem;
+  padding-block: 0 1rem;
 }
 
 .md-content__inner:has(.landing-art)::before {
@@ -149,7 +149,9 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
   grid-area: 1 / 2 / 2 / 3;
   position: relative;
   color: var(--ink);
-  width: min(108%, max(24rem, 121svh - 10.5rem));
+
+  /* Reserve space for navigation, playback controls and the site footer. */
+  width: min(108%, max(24rem, 121svh - 14.5rem));
   justify-self: center;
   aspect-ratio: 800 / 660;
   pointer-events: none;
