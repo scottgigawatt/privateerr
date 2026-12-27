@@ -14,7 +14,13 @@ body:has(.landing-art) {
   --mist: #1e73c719;
   --landing-border: color-mix(in srgb, var(--ink) 26%, transparent);
   --landing-surface: var(--md-default-bg-color);
-  background-image: radial-gradient(ellipse at 73% 43%, var(--mist), transparent 50%);
+  background-image:
+    radial-gradient(ellipse 58% 84% at 74% 42%, var(--mist), transparent 82%),
+    radial-gradient(
+      ellipse 50% 52% at 8% 0%,
+      color-mix(in srgb, var(--ink) 6%, transparent),
+      transparent
+    );
   background-attachment: fixed;
 }
 
@@ -24,6 +30,42 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
   --accent: #679cff;
   --mist: #215cbb48;
   background-color: #071328;
+}
+
+/* Let the same background show through the navigation and hero on Home. */
+body:has(.landing-art) .md-header,
+body:has(.landing-art) .md-tabs {
+  background: transparent;
+  color: var(--md-default-fg-color);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Scroll with the hero so text never passes under a transparent header. */
+body:has(.landing-art) .md-header {
+  position: relative;
+}
+
+body:has(.landing-art) .md-tabs__link {
+  opacity: 0.85;
+}
+
+body:has(.landing-art) .md-tabs__link:is(:hover, :focus-visible),
+body:has(.landing-art) .md-tabs__item--active .md-tabs__link {
+  color: var(--ink);
+  opacity: 1;
+  box-shadow: none;
+}
+
+body:has(.landing-art) .md-tabs__item--active {
+  border-bottom-color: var(--ink);
+}
+
+/* The footer metadata survives Zensical's hide setting. */
+body:has(.landing-art) .md-footer {
+  display: none;
 }
 
 .md-main__inner:has(.landing-art) {
@@ -150,8 +192,8 @@ body[data-md-color-scheme="slate"]:has(.landing-art) {
   position: relative;
   color: var(--ink);
 
-  /* Reserve space for navigation, playback controls and the site footer. */
-  width: min(108%, max(24rem, 121svh - 14.5rem));
+  /* Leave space for the header, tabs and playback controls. */
+  width: min(108%, max(24rem, 121svh - 10.5rem));
   justify-self: center;
   aspect-ratio: 800 / 660;
   pointer-events: none;
