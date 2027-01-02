@@ -1,5 +1,5 @@
 #
-# Copyright 2025-2026 Scott Gigawatt
+# Copyright 2025-2027 Scott Gigawatt
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -13,7 +13,7 @@
 site_name = "Privateerr"
 site_description = "Run Privateerr with Gluetun and qBittorrent, maintain your VPN stack, and explore developer guides."
 site_url = "https://scottgigawatt.github.io/privateerr/"
-copyright = "Copyright &copy; 2025-2026 Scott Gigawatt"
+copyright = "Copyright &copy; 2025-2027 Scott Gigawatt"
 repo_name = "scottgigawatt/privateerr"
 repo_url = "https://github.com/scottgigawatt/privateerr"
 edit_uri = "edit/main/docs/"

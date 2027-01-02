@@ -1,7 +1,7 @@
 #!/bin/sh
 
 #
-# Copyright 2026 Scott Gigawatt
+# Copyright 2026-2027 Scott Gigawatt
 #
 # SPDX-License-Identifier: Apache-2.0
 #
