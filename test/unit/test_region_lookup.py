@@ -1,5 +1,5 @@
 #
-# Copyright 2025-2026 Scott Gigawatt
+# Copyright 2025-2027 Scott Gigawatt
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -48,7 +48,7 @@ class RegionLookupTests(unittest.TestCase):
                 #!/bin/sh
 
                 #
-                # Copyright 2025-2026 Scott Gigawatt
+                # Copyright 2025-2027 Scott Gigawatt
                 #
                 # SPDX-License-Identifier: Apache-2.0
                 #
@@ -106,7 +106,7 @@ class RegionLookupTests(unittest.TestCase):
                 #!/bin/sh
 
                 #
-                # Copyright 2025-2026 Scott Gigawatt
+                # Copyright 2025-2027 Scott Gigawatt
                 #
                 # SPDX-License-Identifier: Apache-2.0
                 #
